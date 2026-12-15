@@ -17,8 +17,8 @@ import {
 const BELIEFS = [
   {
     id: 'store',
-    title: 'Her own store',
-    body: 'Every cook on Mother Bhojan runs her own store — her name on the door, her menu, her prices.',
+    title: 'Their own store',
+    body: 'Every home chef on Mother Bhojan runs their own store — their name on the door, their menu, their prices.',
     icon: FiHome,
     tone: 'verified' as const,
   },
@@ -29,7 +29,7 @@ const BELIEFS = [
       <>
         Your food comes from a named chef —{' '}
         <span className="font-hand italic text-partner">never </span> an
-        anonymous cloud kitchen. You see her face before you order.
+        anonymous cloud kitchen. You know who cooks your food before you order.
       </>
     ),
     icon: FiUserCheck,
@@ -37,8 +37,8 @@ const BELIEFS = [
   },
   {
     id: 'promise',
-    title: "The Daughter's Promise",
-    body: "Anything wrong with an order? A real person on our team makes it right — quickly and fairly. The way you'd want your own daughter treated.",
+    title: "Our Promise",
+    body: "Anything wrong with an order? A real person on our team makes it right — quickly and fairly. The way you'd want your own family treated.",
     icon: FiHeart,
     tone: 'customer' as const,
   },

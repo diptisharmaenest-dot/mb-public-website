@@ -1,9 +1,7 @@
 'use client'
 
-import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { Button, DownloadAppButton, Section } from '@/components'
-import { family, mother } from '@/assets/images'
 import { ROUTES } from '@/shared/seo'
 import { EASE } from '@/shared/lib/motion'
 
@@ -42,38 +40,6 @@ const DualPortalCta = ({
       className={['relative overflow-hidden bg-yellow/15', className]
         .filter(Boolean)
         .join(' ')}
-      decorations={
-        <>
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 left-0 w-[40%] max-w-[400px]"
-          >
-            <Image
-              src={family}
-              alt=""
-              fill
-              sizes="40vw"
-              className="object-cover object-top opacity-[0.16]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#FBF6EA]" />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#FBF6EA]/90 via-transparent to-[#FBF6EA]/90" />
-          </div>
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 right-0 w-[40%] max-w-[400px]"
-          >
-            <Image
-              src={mother}
-              alt=""
-              fill
-              sizes="40vw"
-              className="object-cover object-top opacity-[0.16]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-l from-transparent to-[#FBF6EA]" />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#FBF6EA]/90 via-transparent to-[#FBF6EA]/90" />
-          </div>
-        </>
-      }
     >
       <div className="relative grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-2 lg:gap-6">
         {items.map((item, i) => {

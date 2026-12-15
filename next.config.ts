@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  // Kitchen-leads version: the old home-page drafts are not part of this version.
+  async redirects() {
+    return ['/home', '/homeV2', '/homeV3'].map((source) => ({ source, destination: '/', permanent: false }))
+  },
 }
 
 export default nextConfig

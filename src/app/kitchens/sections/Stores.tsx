@@ -312,7 +312,7 @@ const StoreCard = memo(function StoreCard({
         <div className="mt-auto pt-4" />
         <div className="flex items-center justify-between border-t border-ink/[0.06] pt-4">
           <span className="text-[12.5px] font-medium text-ink/45">
-            See her menu
+            See the menu
           </span>
           <span className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-customer">
             View store
@@ -387,7 +387,7 @@ function ComingSoonKitchens() {
           Our first home kitchens are being verified.
         </h3>
         <p className="relative m-0 mt-2 max-w-lg text-[14.5px] leading-relaxed text-ink/60">
-          Every cook is visited in person and her kitchen checked before her
+          Every home chef is visited in person and their kitchen checked before their
           store opens. Until then, take a look at an example store — and get
           the app to hear the day kitchens near you go live.
         </p>

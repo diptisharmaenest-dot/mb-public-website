@@ -29,7 +29,7 @@ export default function BuildsTrustAndIndependence() {
             { text: 'Every order builds trust in home food.' },
             compactAccentLine({
               text: 'Every kitchen builds',
-              accent: 'her independence.',
+              accent: 'a home chef’s independence.',
             }),
           ]}
         />

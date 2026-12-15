@@ -180,7 +180,7 @@ export default function FloatingTrustBadge() {
                 FSSAI-compliant
               </h3>
               <p className="font-jakarta text-[12.5px] leading-relaxed text-text-500">
-                Every mother&apos;s kitchen is registered and certified under strict Schedule-4 hygiene standards, ensuring your meals are prepared safely under guidelines.
+                Every home kitchen is registered and certified under strict Schedule-4 hygiene standards, ensuring your meals are prepared safely under guidelines.
               </p>
             </div>
           </div>
@@ -202,7 +202,7 @@ export default function FloatingTrustBadge() {
             </div>
             <div>
               <h3 className="font-jakarta text-[15px] font-bold text-ink mb-1">
-                Daughter&apos;s Promise
+                Our Promise
               </h3>
               <p className="font-jakarta text-[12.5px] leading-relaxed text-text-500">
                 Clean kitchens and careful cooking, like cooking for our own family. If anything is wrong with your meal, just tell us — we will make it right.

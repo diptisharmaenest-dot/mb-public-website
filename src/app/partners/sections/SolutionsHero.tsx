@@ -94,7 +94,7 @@ const SolutionsHero = () => {
           accent="text-partner"
           className="mx-auto max-w-[1600px] px-2"
           classNames={{ header: DISPLAY_HEADER_CLASS_PARTNERS_HERO }}
-          lines={[{ text: 'SMALL TEAM,', accent: 'big impact.' }]}
+          lines={[{ text: 'Sell your home cooking,', accent: 'under your own name.' }]}
         />
 
         {/* PILLS */}
@@ -180,6 +180,7 @@ const SolutionsHero = () => {
             Apply now
             <FiArrowRight className="h-4 w-4" aria-hidden />
           </OpenKitchenButton>
+          <p className="text-[13.5px] font-medium text-ink/60">Four short steps · A real person from our team calls you back</p>
         </motion.div>
       </SectionContainer>
     </Section>

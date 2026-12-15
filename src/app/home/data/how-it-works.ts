@@ -30,17 +30,17 @@ export const FAMILY_JOURNEY: HowItWorksJourney = {
     },
     {
       title: 'Choose your meal',
-      body: 'Browse her menu and add what your family will enjoy.',
-      chip: 'Browse her menu',
+      body: 'Browse the menu and add what your family will enjoy.',
+      chip: 'Browse the menu',
     },
     {
       title: 'Confirm & pay',
       body: 'Verify your number with an OTP and pay securely by UPI, card or net banking.',
-      chip: 'Paid · she’s cooking now',
+      chip: 'Paid · cooking now',
     },
     {
       title: 'Delivered warm to your door',
-      body: "Track it as it's accepted, picked up and delivered.",
+      body: "Track it as it's accepted, picked up and delivered — in biodegradable packaging.",
       chip: 'Delivered warm',
     },
   ],
@@ -54,24 +54,24 @@ export const KITCHEN_JOURNEY: HowItWorksJourney = {
   title: 'Open your kitchen',
   steps: [
     {
-      title: 'Download the app',
-      body: 'Get the Mother Bhojan app on your phone to start your kitchen.',
-      chip: 'App installed',
+      title: 'Answer four quick questions',
+      body: 'A private eligibility check. A “No” isn’t a dead end — we’ll show you what helps.',
+      chip: 'Eligible',
     },
     {
-      title: 'Verify your contact',
-      body: 'Confirm your mobile number with a quick OTP.',
-      chip: 'Number verified',
+      title: 'Tell us about your cooking',
+      body: 'Your name, WhatsApp number, area, cuisine and signature dishes.',
+      chip: 'Application sent',
     },
     {
-      title: 'Add your details & dishes',
-      body: 'Tell us about yourself and your kitchen, and add the dishes you love to cook.',
-      chip: 'Menu added',
+      title: 'Share kitchen photos',
+      body: 'A photo of your kitchen and one of you — real, not staged.',
+      chip: 'Photos added',
     },
     {
-      title: 'Mother Bhojan will connect with you',
-      body: 'Our team will get in touch to guide you through the next steps.',
-      chip: 'We’ll be in touch',
+      title: 'Book your home visit',
+      body: 'Pick a time. Our team confirms on WhatsApp and guides you to your first order.',
+      chip: 'Visit booked',
     },
   ],
 }

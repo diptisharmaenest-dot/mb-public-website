@@ -48,7 +48,7 @@ const YourNameOnTheDoor = ({
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12 xl:gap-14">
           <div className="min-w-0 lg:pr-2">
             <SectionHeader
-              eyebrow="For the woman who cooks"
+              eyebrow="For home chefs"
               id="your-name-on-the-door-heading"
               align="left"
               gradient="whiteSoft"
@@ -58,7 +58,7 @@ const YourNameOnTheDoor = ({
                 eyebrow: 'text-verified',
                 description: ' !text-white/70',
               }}
-              description="Every cook on Mother Bhojan gets her own branded online store — her name, her menu, her prices. One link, shared with pride."
+              description="Every cook on Mother Bhojan gets their own branded online store — your name, your menu, your prices. One link, shared with pride."
               lines={[
                 { text: 'Your kitchen' },
                 compactAccentLine({

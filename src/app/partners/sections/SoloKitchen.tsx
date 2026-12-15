@@ -2,16 +2,16 @@
 
 import { FiClipboard, FiClock } from 'react-icons/fi'
 import SolutionShowcase from './SolutionShowcase'
-import { expertSupport } from '@/assets'
+import kitchenCounter from '@/assets/images/hero-light-kitchen-poster.jpg'
 
 const SoloKitchen = () => {
   return (
     <SolutionShowcase
       id="independent-chefs"
-      bannerImage={expertSupport}
-      bannerAlt="Kitchen operations"
+      bannerImage={kitchenCounter}
+      bannerAlt="A home kitchen counter with fresh vegetables and a pot on the stove"
       scriptText="Independent chefs"
-      heading="RUN YOUR KITCHEN SOLO, MANAGE. YOUR ORDERS LIKE A PRO"
+      heading="Run your kitchen solo. Manage every order like a pro"
       subText="Manage all your orders, customers, deliveries and more with one easy-to-use tool."
       cards={[
         {
@@ -27,14 +27,7 @@ const SoloKitchen = () => {
       ]}
       highlightText="All your kitchen workflows stay in one place, so you can focus on quality without getting buried in admin."
       highlightTone="primary"
-      testimonials={[
-        {
-          text: 'Running the kitchen alone used to mean sticky notes and missed calls — now every order, prep step, and delivery update lives in one place.',
-          author: 'Independent Kitchen Partner',
-          role: 'Mother Bhojan',
-        },
-      ]}
-    />
+          />
   )
 }
 

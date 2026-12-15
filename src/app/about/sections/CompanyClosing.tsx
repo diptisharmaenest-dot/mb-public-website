@@ -51,9 +51,9 @@ const CompanyClosing = () => {
         >
           Womro Solutions Private Limited is a technology company incorporated
           in India under the Companies Act 2013. Mother Bhojan is our first
-          product — a women-led verified home-food platform. Future products will
+          product — a verified home-food platform. Future products will
           continue our mission of building technology platforms that create
-          economic opportunity for Indian women.
+          economic opportunity for home cooks across India.
         </motion.p>
 
         {/* Two-Column Information Grid */}

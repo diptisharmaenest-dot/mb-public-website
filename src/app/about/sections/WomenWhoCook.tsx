@@ -25,7 +25,7 @@ const WomenWhoCook = () => {
       <SectionHeader
         id="women-who-cook-heading"
         align="center"
-        eyebrow="The women who cook"
+        eyebrow="The people who cook"
         gradient="ink"
         animated={true}
         lines={[
@@ -45,8 +45,8 @@ const WomenWhoCook = () => {
         className={`relative z-10 mx-auto text-center ${PROSE_MAX_WIDTH}`}
       >
         <p className="body-copy font-medium text-ink/85 leading-relaxed text-[17px] sm:text-[19px]">
-          Behind every order is a real woman cooking from her own home kitchen —
-          with her name, her recipes, and her story. They are the reason Mother
+          Behind every order is a real home chef cooking in their own kitchen —
+          with their name, their recipes, and their story. They are the reason Mother
           Bhojan exists.
         </p>
         <motion.div

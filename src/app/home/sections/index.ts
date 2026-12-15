@@ -9,6 +9,7 @@ import YourNameOnTheDoor from './YourNameOnTheDoor'
 import WeHandleEverythingElse from './WeHandleEverythingElse'
 import BuildsTrustAndIndependence from './BuildsTrustAndIndependence'
 import HowItWorks from './HowItWorks'
+import BiodegradablePackaging from './BiodegradablePackaging'
 
 export {
   Hero,
@@ -22,4 +23,5 @@ export {
   WeHandleEverythingElse,
   BuildsTrustAndIndependence,
   HowItWorks,
+  BiodegradablePackaging,
 }

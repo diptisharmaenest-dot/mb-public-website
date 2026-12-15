@@ -17,7 +17,7 @@ import {
 
 const BENEFITS = [
   'Order from verified home cooks near you',
-  'Track every meal from her kitchen to your door',
+  'Track every meal from the kitchen to your door',
   'A real person to help if anything goes wrong',
 ] as const
 
@@ -189,7 +189,7 @@ export default function AppDownloadContent({ platform, source, showQr, headingId
         <h2 id={headingId} className="mt-3 text-[28px] font-extrabold leading-[1.1] tracking-tight text-ink sm:text-[32px] [@media(max-height:700px)]:mt-2 [@media(max-height:700px)]:text-[24px]">
           Home food, <span className="text-partner">one tap away.</span>
         </h2>
-        <p className="mt-2 font-hand text-[19px] text-customer">माँ के हाथ का खाना — now on your phone</p>
+        <p className="mt-2 font-hand text-[19px] text-customer">घर का खाना — now on your phone</p>
 
         <ul className="mt-5 space-y-2.5 [@media(max-height:700px)]:mt-4 [@media(max-height:700px)]:space-y-1.5">
           {BENEFITS.map((b) => (

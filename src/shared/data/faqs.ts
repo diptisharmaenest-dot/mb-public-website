@@ -8,17 +8,17 @@ export const platformFaqs: FAQItem[] = [
   {
     question: 'What is Mother Bhojan?',
     answer:
-      "Mother Bhojan brings you ghar ka khaana from real home cooks near you. Every kitchen belongs to a named cook, cooking in her own home — and every one is visited and checked by our team before it goes live.",
+      "Mother Bhojan brings you ghar ka khaana from real home cooks near you. Every kitchen belongs to a named home chef, cooking in their own home — and every one is visited and checked by our team before it goes live.",
   },
   {
     question: 'How do I order?',
     answer:
-      'Find a verified kitchen within 5 km of you, choose from her menu, confirm your number with a quick OTP and pay securely by UPI, card or net banking. You can follow your order as it is accepted, picked up and delivered.',
+      'Find a verified kitchen within 5 km of you, choose from the menu, confirm your number with a quick OTP and pay securely by UPI, card or net banking. You can follow your order as it is accepted, picked up and delivered.',
   },
   {
     question: 'Is there a minimum order?',
     answer:
-      'Yes — the minimum order is ₹199, so every meal is worth her while to cook fresh for you.',
+      'Yes — the minimum order is ₹199, so every meal is worth cooking fresh for you.',
   },
   {
     question: 'Which areas do you deliver to?',
@@ -28,12 +28,12 @@ export const platformFaqs: FAQItem[] = [
   {
     question: 'How do you check a kitchen before it goes live?',
     answer:
-      'Our team visits every kitchen in person for a detailed hygiene check, tastes her cooking at home, and helps her complete FSSAI registration and KYC. Only then does her store open on Mother Bhojan.',
+      'Our team visits every kitchen in person for a detailed hygiene check, tastes the cooking at home, and helps the chef complete FSSAI registration and KYC. Only then does the store open on Mother Bhojan.',
   },
   {
     question: 'What if something is wrong with my order?',
     answer:
-      "That's our Daughter's Promise. If a meal arrives cold, late or not as it should be, just tell us — a real person from our team will look into it and make it right, quickly and fairly.",
+      "That's our promise. If a meal arrives cold, late or not as it should be, just tell us — a real person from our team will look into it and make it right, quickly and fairly.",
   },
   {
     question: 'I cook at home. How do I open my kitchen?',

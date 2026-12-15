@@ -83,7 +83,7 @@ export function createRootMetadata(): Metadata {
       'ghar ka khana',
       'home food delivery Mohali',
       'verified home kitchens',
-      'women home cooks',
+      'home chefs',
       'Tricity home food',
       'Mother Bhojan',
     ],

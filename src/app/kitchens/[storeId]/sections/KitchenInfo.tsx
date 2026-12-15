@@ -73,7 +73,7 @@ export default function KitchenInfo({
         </div>
 
         <p className="mt-5 font-jakarta text-[11px] font-extrabold uppercase tracking-[0.18em] text-olive">
-          Her story
+          The chef’s story
         </p>
 
         <blockquote className="relative mt-3">

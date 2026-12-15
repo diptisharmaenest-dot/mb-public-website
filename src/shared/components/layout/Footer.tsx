@@ -113,7 +113,7 @@ const Footer = () => {
             </Link>
             <p className="max-w-[34ch] text-sm leading-relaxed text-footer-text/75">
               <span className="font-aguafina text-lg text-yellow" lang="hi">
-                माँ के हाथ का खाना
+                घर का खाना
               </span>
               {" — verified home kitchens and real home cooks, delivered warm across Mohali."}
             </p>

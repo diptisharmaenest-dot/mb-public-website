@@ -6,7 +6,7 @@ import { DISPLAY_HEADER_CLASS_ABOUT_HERO, Section, SectionHeader, compactAccentL
 const TRUST = [
   { icon: FiShield, label: 'Every kitchen visited in person' },
   { icon: FiUserCheck, label: 'A real cook behind every store' },
-  { icon: FiHome, label: 'Cooked fresh in her own home' },
+  { icon: FiHome, label: 'Cooked fresh in a real home kitchen' },
 ] as const
 
 const StoreHeroSection = () => {
@@ -36,8 +36,8 @@ const StoreHeroSection = () => {
         />
 
         <p className="body-copy mt-5 max-w-2xl !text-ink/70">
-          Each kitchen is a real cook&apos;s own store, with her name, her menu and her prices.
-          Find one you like, see what she&apos;s cooking and order from her directly.
+          Each kitchen is a real cook&apos;s own store, with their name, their menu and their prices.
+          Find one you like, see what&apos;s cooking and order directly.
         </p>
 
         <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2.5">

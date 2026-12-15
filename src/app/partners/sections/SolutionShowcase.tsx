@@ -103,10 +103,8 @@ const SolutionShowcase = ({
     )
   }
 
-  const headingLines = heading.split('. ').map((line, index) => ({
-    text: line.trim(),
-    ...(index === 0 && scriptText ? { accent: scriptText } : {}),
-  }))
+  // The segment name is already the eyebrow, so the heading stays one plain sentence per line.
+  const headingLines = heading.split('. ').map((line) => ({ text: line.trim() }))
 
   return (
     <section
@@ -222,6 +220,7 @@ const SolutionShowcase = ({
             classNames?.testimonial
           )}
         >
+          {/* Highlight only — no attributed quotes or ratings until real partners give them. */}
           <div className="flex flex-col gap-6 sm:gap-10 md:gap-12">
             <div className="flex items-start gap-2 sm:gap-3">
               <RiDoubleQuotesL className="mt-0.5 shrink-0 text-xl sm:mt-[2px] sm:text-2xl" />
@@ -231,25 +230,8 @@ const SolutionShowcase = ({
               </p>
             </div>
 
-            <div className="h-px w-full bg-white/20" />
-
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="min-w-0">
-                <p className="flex items-center gap-2 text-base font-medium sm:text-[1.1rem]">
-                  <span className="h-px w-7 shrink-0 bg-white/90" />
-                  {activeTestimonial.author}
-                </p>
-                {activeTestimonial.role ? (
-                  <p className="mt-1 pl-9 text-xs text-white/80 sm:text-sm">{activeTestimonial.role}</p>
-                ) : null}
-              </div>
-
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-end">
               <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end sm:gap-4">
-                <div className="flex items-center gap-1 text-base font-medium sm:text-[1.1rem]">
-                  <span>★</span>
-                  <span>4.9</span>
-                </div>
-
                 {hasMultipleTestimonials ? (
                   <div className="flex gap-2">
                     <Button

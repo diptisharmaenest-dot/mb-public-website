@@ -28,25 +28,25 @@ const FEATURES = [
     titleLine1: 'Weekly',
     titleLine2: 'payments',
     description:
-      'Her earnings are paid straight into her bank account, every week.',
+      'Earnings are paid straight into the home chef’s bank account, every week.',
   },
   {
     id: 'ai-photo',
     titleLine1: 'AI Photo',
     titleLine2: 'enhancer',
-    description: 'Simple phone photos of her dishes, made to look their best.',
+    description: 'Simple phone photos of each dish, made to look their best.',
   },
   {
     id: 'reviews',
     titleLine1: 'Customer',
     titleLine2: 'reviews',
-    description: 'Kind words from families bring more orders and build her name.',
+    description: 'Kind words from families bring more orders and build the chef’s name.',
   },
   {
     id: 'support',
     titleLine1: 'Real human',
     titleLine2: 'support',
-    description: 'From first call to hundredth order — our team is beside her.',
+    description: 'From first call to hundredth order — our team is right beside you.',
   },
 ] as const
 
@@ -174,7 +174,7 @@ function ReviewsCardVisual() {
       <div className="absolute inset-1 flex flex-col justify-center">
         <div className={`${FEATURE_CARD} px-3.5 py-3`}>
           <p className="m-0 text-[12.5px] font-bold text-ink">How was your meal?</p>
-          <p className="m-0 mt-0.5 text-[10px] text-muted">Your words help her kitchen grow</p>
+          <p className="m-0 mt-0.5 text-[10px] text-muted">Your words help this kitchen grow</p>
           <div className="mt-2.5 flex gap-1" aria-hidden>
             {[0, 1, 2, 3, 4].map((i) => (
               <motion.span
@@ -203,7 +203,7 @@ function ReviewsCardVisual() {
             ))}
           </div>
           <div className={`mt-2.5 flex h-8 items-center border border-border px-2 ${RADIUS_DEFAULT}`}>
-            <span className="text-[9.5px] text-muted">Tell her what you loved…</span>
+            <span className="text-[9.5px] text-muted">Tell the chef what you loved…</span>
           </div>
           <div
             className={`mt-2 flex h-7 items-center justify-center ${RADIUS_BTN} bg-[#7B9945] text-[11px] font-bold text-white`}

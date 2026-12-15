@@ -5,6 +5,7 @@ import {
   DaughtersPromise,
   WeHandleEverythingElse,
   BuildsTrustAndIndependence,
+  BiodegradablePackaging,
 } from './sections'
 
 import LiveYourNameOnTheDoor from '@/app/home-shared/sections/YourNameOnTheDoor/LiveYourNameOnTheDoor'
@@ -16,7 +17,7 @@ export const metadata = createPageMetadata({
   title: 'Home',
   absoluteTitle: `${SITE_NAME} — Verified home food, delivered warm`,
   description:
-    'Real kitchens. Real cooks. Every one verified on Mother Bhojan — order maa ke haath ka khaana in Mohali.',
+    'Real kitchens. Real cooks. Every one verified on Mother Bhojan — order ghar ka khaana in Mohali.',
   path: ROUTES.home,
 })
 
@@ -33,6 +34,7 @@ export default function HomePage() {
       <HowItWorks />
       {/* Appears automatically once the back-end has a real kitchen. */}
       <LiveYourNameOnTheDoor design="classic" />
+      <BiodegradablePackaging />
       <DaughtersPromise />
       <WeHandleEverythingElse />
       <BuildsTrustAndIndependence />

@@ -2,16 +2,16 @@
 
 import { FiShield, FiSliders } from 'react-icons/fi'
 import SolutionShowcase from './SolutionShowcase'
-import { expertSupport } from '@/assets'
+import homeKitchen from '@/assets/images/how-it-works/f1-kitchen.jpg'
 
 const Flexibility = () => {
   return (
     <SolutionShowcase
       id="occasional-food-seller"
       scriptText="Occasional Food Sellers"
-      bannerImage={expertSupport}
-      bannerAlt="Flexible business setup"
-      heading="LOOKING FOR FLEXIBILITY?"
+      bannerImage={homeKitchen}
+      bannerAlt="A tidy home kitchen with vegetables ready to cook"
+      heading="Cook when it suits you"
       subText="From special drops to pop-ups, handle your occasional food sales effortlessly with one simple tool."
       cards={[
         {
@@ -27,14 +27,7 @@ const Flexibility = () => {
       ]}
       highlightText="Whether you sell on schedule, on demand, or through special events, Mother Bhojan adapts to the way you operate."
       highlightTone="yellow"
-      testimonials={[
-        {
-          text: "I only cook on weekends, but I can go live for a pop-up, pause the moment I'm sold out, and pick back up next time without any hassle.",
-          author: 'Occasional Seller Partner',
-          role: 'Mother Bhojan',
-        },
-      ]}
-    />
+          />
   )
 }
 

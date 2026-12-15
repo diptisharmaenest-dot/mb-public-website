@@ -27,7 +27,7 @@ function RefundProofCard() {
           </span>
         </div>
         <span className="ml-auto shrink-0 rounded-full bg-customer-100 px-2.5 py-1 text-[10.5px] font-bold text-partner">
-          Daughter&apos;s Promise
+          Our Promise
         </span>
       </div>
 
@@ -99,7 +99,7 @@ const DaughtersPromise = () => {
           <div className="flex flex-col justify-center bg-gradient-to-r from-partner-hover via-partner to-partner-hover py-12 sm:py-16 lg:py-20 text-white">
             <div className="w-full max-w-[700px] lg:ml-auto px-6 sm:px-10 lg:px-12">
               <SectionHeader
-                eyebrow="The Daughter's Promise"
+                eyebrow="Our promise"
                 id="daughters-promise-heading"
                 align="left"
                 gradient="whiteSoft"
@@ -121,7 +121,7 @@ const DaughtersPromise = () => {
 
               <blockquote className="mt-6 max-w-[480px] rounded-r-lg border-l-[3px] border-[#7B9945] bg-white/10 p-4">
                 <p className="font-hand text-[18px] sm:text-[20px] leading-snug text-white">
-                  “We treat you the way our chef would want her own daughter treated.”
+                  “We treat every order the way we’d want our own family’s order treated.”
                 </p>
               </blockquote>
 

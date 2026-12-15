@@ -171,7 +171,7 @@ export function HowToOrderModal({ isOpen, onClose }: HowToOrderModalProps) {
           How to Order from Mother Bhojan
         </h3>
         <p className="mt-1 text-xs text-muted">
-          Fresh, authentic home meals prepared by verified local mother chefs.
+          Fresh, authentic home meals prepared by verified local home chefs.
         </p>
 
         <div className="mt-6 space-y-4">
