@@ -2,72 +2,76 @@
 
 import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { Section } from '@/components'
-import { amarJyoti, jagdeep } from '@/assets/images'
+import { RADIUS_PANEL, Section, SectionHeader, compactAccentLine } from '@/components'
+import { amarJyoti } from '@/assets/images'
 import { EASE } from '@/shared/lib/motion'
 
-const FOUNDERS = [
-  {
-    name: 'Jagdeep Chawla',
-    role: 'Co-founder',
-    focus: 'Vision & product',
-    image: jagdeep,
-    alt: 'Jagdeep Chawla — Co-founder, Mother Bhojan',
-  },
-  {
-    name: 'Amar Jyoti Chawla',
-    role: 'Co-founder',
-    focus: 'Ops & quality',
-    image: amarJyoti,
-    alt: 'Amar Jyoti Chawla — Co-founder, Mother Bhojan',
-  },
-] as const
+const FOUNDER = {
+  name: 'Amar Jyoti Chawla',
+  role: 'Founder',
+  focus: 'Operations & quality',
+  bio: 'Amar Jyoti started Mother Bhojan to give the best home kitchens in every neighbourhood a name. She leads our kitchen audits and hygiene standards, so every home kitchen on Mother Bhojan is one you can trust.',
+  image: amarJyoti,
+  alt: 'Amar Jyoti Chawla, Founder of Mother Bhojan',
+} as const
 
-const FoundersPortraits = () => {
-  return (
-    <Section
-      id="founders-portraits"
-      aria-label="The founders"
-      
+/** About: the founder — same panel width and column split as the Community Manager section. */
+const FoundersPortraits = () => (
+  <Section id="founder" aria-labelledby="founder-heading">
+    <div
+      className={`relative overflow-hidden ${RADIUS_PANEL} border border-[#E6DDD0] bg-white px-5 py-8 shadow-[0_12px_32px_-18px_rgba(42,31,24,0.25)] sm:px-10 sm:py-12 lg:px-14 lg:py-14`}
     >
-      <div className="grid w-full grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
-        {FOUNDERS.map((founder, i) => (
-          <motion.figure
-            key={founder.name}
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, delay: i * 0.1, ease: EASE }}
-            className="group relative"
-          >
-            <div className="relative aspect-[4/3] sm:aspect-[5/4] overflow-hidden rounded-[16px] sm:rounded-[20px] border border-[#E6DDD0] bg-stone-900 shadow-[0_12px_28px_rgba(0,0,0,0.08)] ring-1 ring-inset ring-white/10 transition-[transform,shadow] duration-500 group-hover:-translate-y-0.5 group-hover:shadow-[0_18px_36px_rgba(0,0,0,0.12)]">
-              <Image
-                src={founder.image}
-                alt={founder.alt}
-                fill
-                sizes="(max-width: 640px) 50vw, 50vw"
-                className="object-cover object-[center_15%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                priority={i === 0}
-              />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 sm:h-24 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
-              <figcaption className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3.5 sm:left-3.5 sm:right-3.5">
-                <p className="font-jakarta text-[12px] sm:text-[14px] font-bold tracking-tight text-white leading-snug">
-                  {founder.name}
-                </p>
-                <p className="mt-0.5 font-jakarta text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.14em] text-yellow/90">
-                  {founder.role}
-                  <span className="mx-1.5 hidden text-white/35 sm:inline" aria-hidden>
-                    ·
-                  </span>
-                  <span className="hidden sm:inline">{founder.focus}</span>
-                </p>
-              </figcaption>
+      <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+        {/* Portrait */}
+        <motion.figure
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.7, ease: EASE }}
+          className="relative w-full"
+        >
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-stone-100 shadow-[0_24px_50px_-28px_rgba(42,31,24,0.55)] ring-1 ring-ink/5">
+            <Image
+              src={FOUNDER.image}
+              alt={FOUNDER.alt}
+              fill
+              sizes="(min-width: 1024px) 520px, 100vw"
+              className="object-cover object-[center_30%]"
+              priority
+            />
+          </div>
+        </motion.figure>
+
+        {/* Profile */}
+        <div className="min-w-0">
+          <SectionHeader
+            id="founder-heading"
+            align="left"
+            eyebrow="Meet the founder"
+            gradient="ink"
+            marginBottom="mb-5"
+            classNames={{ eyebrow: 'text-verified-text' }}
+            lines={[compactAccentLine({ text: `${FOUNDER.name},`, accent: `${FOUNDER.role}.` })]}
+          />
+
+          <p className="max-w-[520px] text-[15px] leading-relaxed text-ink/70 sm:text-[16px]">
+            {FOUNDER.bio}
+          </p>
+
+          <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-4 border-t border-[#E6DDD0] pt-5">
+            <div>
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/45">Role</dt>
+              <dd className="mt-1 text-[15px] font-bold text-ink">{FOUNDER.role}, Mother Bhojan</dd>
             </div>
-          </motion.figure>
-        ))}
+            <div>
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/45">Leads</dt>
+              <dd className="mt-1 text-[15px] font-bold text-ink">{FOUNDER.focus}</dd>
+            </div>
+          </dl>
+        </div>
       </div>
-    </Section>
-  )
-}
+    </div>
+  </Section>
+)
 
 export default FoundersPortraits

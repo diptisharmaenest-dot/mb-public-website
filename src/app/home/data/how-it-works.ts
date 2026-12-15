@@ -4,6 +4,8 @@ export type HowItWorksStep = {
   body: string
   /** Short outcome label shown when the step is active. */
   chip: string
+  /** Optional phrase inside `body` to emphasise. */
+  highlight?: string
 }
 
 export type HowItWorksJourney = {
@@ -54,24 +56,25 @@ export const KITCHEN_JOURNEY: HowItWorksJourney = {
   title: 'Open your kitchen',
   steps: [
     {
-      title: 'Answer four quick questions',
-      body: 'A private eligibility check. A “No” isn’t a dead end — we’ll show you what helps.',
-      chip: 'Eligible',
+      title: 'We contact you',
+      body: 'Our team calls you to learn about you, your cooking and your kitchen.',
+      chip: 'Call done',
     },
     {
-      title: 'Tell us about your cooking',
-      body: 'Your name, mobile number, area, cuisine and signature dishes.',
-      chip: 'Application sent',
+      title: 'Hygiene check & kitchen verification',
+      body: 'We check your kitchen against our hygiene standards and verify it in person.',
+      chip: 'Kitchen verified',
     },
     {
-      title: 'Share kitchen photos',
-      body: 'A photo of your kitchen and one of you — real, not staged.',
-      chip: 'Photos added',
+      title: 'Chef tasting & approval',
+      body: 'A Mother Bhojan chef visits, tastes your food and approves your menu — together with your Community Manager.',
+      highlight: 'together with your Community Manager',
+      chip: 'Menu approved',
     },
     {
-      title: 'Book your home visit',
-      body: 'Pick a time. Our team calls to confirm and guides you to your first order.',
-      chip: 'Visit booked',
+      title: 'Your kitchen opens',
+      body: 'Your kitchen goes live on the Mother Bhojan app and families can start ordering.',
+      chip: 'Kitchen live',
     },
   ],
 }

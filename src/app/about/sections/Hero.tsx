@@ -25,7 +25,7 @@ const AboutHero = () => {
           id="about-hero-heading"
           as="h1"
           align="left"
-          eyebrow="From the founders"
+          eyebrow="From the founder"
           gradient="ink"
           animated={false}
           marginBottom="mb-0"
@@ -49,10 +49,10 @@ const AboutHero = () => {
 
         <div className="mt-6 sm:mt-7 border-l-2 border-customer/40 pl-4">
           <p className="font-hand text-[20px] sm:text-[22px] font-normal text-ink/80 leading-snug">
-            Jagdeep Chawla &amp; Amar Jyoti Chawla
+            Amar Jyoti Chawla
           </p>
           <p className="text-[11px] sm:text-[12px] font-medium uppercase tracking-[0.2em] text-ink/40 mt-0.5">
-            Founders, Mother Bhojan
+            Founder, Mother Bhojan
           </p>
         </div>
       </div>

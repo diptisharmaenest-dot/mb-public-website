@@ -2,10 +2,8 @@
 
 import { useState } from 'react'
 import OpenKitchenButton from '@/shared/components/ui/OpenKitchenButton'
-import Image, { type StaticImageData } from 'next/image'
 import clsx from 'clsx'
-import { AnimatePresence, motion } from 'framer-motion'
-import { FiCheck } from 'react-icons/fi'
+import { motion } from 'framer-motion'
 import { LuChefHat } from 'react-icons/lu'
 import {
   compactAccentLine,
@@ -15,63 +13,34 @@ import {
   SectionHeader,
 } from '@/components'
 import { EASE } from '@/shared/lib/motion'
-import { FAMILY_JOURNEY, KITCHEN_JOURNEY, type HowItWorksJourney } from '@/app/home/data/how-it-works'
-
-// Step images — no people. Food photos are cropped from our own kitchen videos;
-// app/brand images are rendered with the real Mother Bhojan logo and app QR code.
-import f1Kitchen from '@/assets/images/how-it-works/f1-kitchen.jpg'
-import f2Curry from '@/assets/images/how-it-works/f2-curry.jpg'
-import f3Pay from '@/assets/images/how-it-works/f3-pay.jpg'
-import f4Bag from '@/assets/images/how-it-works/f4-bag.jpg'
-import k1Download from '@/assets/images/how-it-works/k1-download.jpg'
-import k2Verify from '@/assets/images/how-it-works/k2-verify.jpg'
-import k3Dal from '@/assets/images/how-it-works/f3-dal.jpg'
-import k4Connect from '@/assets/images/how-it-works/k4-connect.jpg'
+import {
+  FAMILY_JOURNEY,
+  KITCHEN_JOURNEY,
+  type HowItWorksJourney,
+  type HowItWorksStep,
+} from '@/app/home/data/how-it-works'
 
 /**
  * "How Mother Bhojan works" — both journeys side by side (families left,
- * home cooks right) on a centre spine. Nothing lights up on its own: a step is
- * highlighted only while you hover it (tap on phones). Phones show one journey
- * at a time via the switch.
+ * home cooks right) on a centre spine, with numbered step badges that
+ * alternate green and red. Phones show one journey at a time via the switch.
  */
 
 type JourneyId = HowItWorksJourney['id']
-type StepPhoto = { src: StaticImageData; alt: string }
-const PHOTOS: Record<JourneyId, StepPhoto[]> = {
-  family: [
-    { src: f1Kitchen, alt: 'A clean home kitchen with a stove, spices and fresh vegetables' },
-    { src: f2Curry, alt: 'Kofta curry simmering in a pan' },
-    { src: f3Pay, alt: 'A phone showing a successful UPI payment to Mother Bhojan' },
-    { src: f4Bag, alt: 'A kraft paper delivery bag with the Mother Bhojan logo' },
-  ],
-  kitchen: [
-    { src: k1Download, alt: 'A phone showing the Mother Bhojan logo and a QR code to download the app' },
-    { src: k2Verify, alt: 'A phone showing an OTP entered and the number verified' },
-    { src: k3Dal, alt: 'Fresh dal with tadka steaming in a brass pot' },
-    { src: k4Connect, alt: 'A Mother Bhojan welcome card: our team will get in touch with you soon' },
-  ],
-}
-
 const JOURNEYS: Record<JourneyId, HowItWorksJourney> = { family: FAMILY_JOURNEY, kitchen: KITCHEN_JOURNEY }
 const ORDER: JourneyId[] = ['family', 'kitchen']
 
-/** Each journey has one accent colour (families red, home cooks green). */
-const ACCENT = {
-  family: {
-    circle: 'bg-gradient-to-br from-customer to-partner',
-    line: 'bg-partner',
-    chip: 'bg-partner-tag text-partner',
-    border: 'border-customer/40',
-  },
-  kitchen: {
-    circle: 'bg-gradient-to-br from-verified to-verified-dark',
-    line: 'bg-verified',
-    chip: 'bg-verified-pill text-verified-text',
-    border: 'border-verified/50',
-  },
-} as const
+/** Step badges alternate brand green and brand red, like a printed guide. */
+const TONES = [
+  { circle: 'bg-gradient-to-br from-verified to-verified-dark', line: 'bg-verified' },
+  { circle: 'bg-gradient-to-br from-customer to-partner', line: 'bg-partner' },
+] as const
+const toneFor = (i: number) => TONES[i % 2]
 
-type Hover = { id: JourneyId; index: number } | null
+const SWITCH_TONE: Record<JourneyId, string> = {
+  family: 'bg-gradient-to-br from-customer to-partner',
+  kitchen: 'bg-gradient-to-br from-verified to-verified-dark',
+}
 
 /* ------------------------------ Switch (phones) ------------------------------ */
 function JourneySwitch({ value, onChange }: { value: JourneyId; onChange: (id: JourneyId) => void }) {
@@ -82,7 +51,6 @@ function JourneySwitch({ value, onChange }: { value: JourneyId; onChange: (id: J
       className="mx-auto flex w-full max-w-[520px] rounded-full border border-border-subtle bg-surface p-1.5 shadow-[inset_0_1px_2px_rgba(42,31,24,0.06)]"
     >
       {ORDER.map((id) => {
-        const j = JOURNEYS[id]
         const selected = value === id
         return (
           <button
@@ -99,11 +67,11 @@ function JourneySwitch({ value, onChange }: { value: JourneyId; onChange: (id: J
             {selected ? (
               <motion.span
                 layoutId="hiw-switch-pill"
-                className={clsx('absolute inset-0 rounded-full shadow-[0_8px_18px_-8px_rgba(42,31,24,0.45)]', ACCENT[id].circle)}
+                className={clsx('absolute inset-0 rounded-full shadow-[0_8px_18px_-8px_rgba(42,31,24,0.45)]', SWITCH_TONE[id])}
                 transition={{ type: 'spring', stiffness: 400, damping: 34 }}
               />
             ) : null}
-            <span className="relative">{j.tabShort}</span>
+            <span className="relative">{JOURNEYS[id].tabShort}</span>
           </button>
         )
       })}
@@ -111,104 +79,45 @@ function JourneySwitch({ value, onChange }: { value: JourneyId; onChange: (id: J
   )
 }
 
-/* ------------------------------ Step card --------------------------- */
-function StepCard({
-  id,
-  index,
-  on,
-  mirrored,
-  onEnter,
-  onLeave,
-  onTap,
-}: {
-  id: JourneyId
-  index: number
-  /** Highlighted (hovered on desktop, tapped on phones). */
-  on: boolean
-  mirrored?: boolean
-  onEnter?: () => void
-  onLeave?: () => void
-  onTap?: () => void
-}) {
-  const step = JOURNEYS[id].steps[index]
-  const photo = PHOTOS[id][index]
+/* ------------------------------ Step text --------------------------- */
+function Body({ step }: { step: HowItWorksStep }) {
+  const { body, highlight } = step
+  const at = highlight ? body.indexOf(highlight) : -1
+  if (!highlight || at < 0) return <>{body}</>
   return (
-    <div
-      onMouseEnter={onEnter}
-      onMouseLeave={onLeave}
-      onClick={onTap}
-      className={clsx(
-        'group relative flex w-full items-start gap-3.5 rounded-[22px] border bg-white p-4 text-left transition-all duration-300 sm:items-center sm:gap-5 sm:p-5',
-        mirrored && 'lg:flex-row-reverse lg:text-right',
-        onTap && 'cursor-pointer',
-        on
-          ? clsx('-translate-y-1 shadow-[0_24px_46px_-26px_rgba(42,31,24,0.55)]', ACCENT[id].border)
-          : 'border-ink/8 shadow-[0_10px_26px_-24px_rgba(42,31,24,0.35)]',
-      )}
-    >
-      <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[14px] sm:h-28 sm:w-28 sm:rounded-[18px]">
-        <Image
-          src={photo.src}
-          alt={photo.alt}
-          fill
-          sizes="112px"
-          className={clsx('object-cover transition-transform duration-500', on && 'scale-105')}
-        />
-      </span>
-      <span className="block min-w-0 flex-1">
-        <span className="block text-[17px] font-bold leading-snug tracking-tight text-ink sm:text-[18px]">{step.title}</span>
-        <span className="mt-1.5 block text-[14px] leading-[1.55] text-ink/65 sm:text-[14.5px]">{step.body}</span>
-        <AnimatePresence initial={false}>
-          {on ? (
-            <motion.span
-              key="chip"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.25, ease: EASE }}
-              className="block overflow-hidden"
-            >
-              <span className={clsx('mt-2.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold', ACCENT[id].chip)}>
-                <FiCheck className="h-3.5 w-3.5" strokeWidth={3} aria-hidden />
-                {step.chip}
-              </span>
-            </motion.span>
-          ) : null}
-        </AnimatePresence>
-      </span>
+    <>
+      {body.slice(0, at)}
+      <strong className="font-semibold text-partner">{highlight}</strong>
+      {body.slice(at + highlight.length)}
+    </>
+  )
+}
+
+function StepText({ step, align = 'left' }: { step: HowItWorksStep; align?: 'left' | 'right' }) {
+  return (
+    <div className={clsx('min-w-0', align === 'right' && 'text-right')}>
+      <h3 className="font-jakarta text-[19px] font-bold leading-snug tracking-tight text-ink sm:text-[21px]">{step.title}</h3>
+      <p className={clsx('mt-2 max-w-[400px] text-[14.5px] leading-[1.65] text-ink/65 sm:text-[15px]', align === 'right' && 'ml-auto')}>
+        <Body step={step} />
+      </p>
     </div>
   )
 }
 
 /* --------------------------- Step marker --------------------------- */
-function StepMarker({ index, tone, size = 76 }: { index: number; tone: JourneyId | null; size?: number }) {
+function StepMarker({ index, size = 84 }: { index: number; size?: number }) {
+  const big = size > 60
   return (
-    <motion.span
+    <span
       aria-hidden
       className={clsx(
-        'relative z-10 flex shrink-0 flex-col items-center justify-center rounded-full ring-[6px] ring-white transition-colors duration-300',
-        tone ? clsx(ACCENT[tone].circle, 'text-white shadow-[0_14px_28px_-12px_rgba(42,31,24,0.55)]') : 'bg-[#EFE8DD] text-ink/55',
+        'relative z-10 flex shrink-0 flex-col items-center justify-center rounded-full text-white ring-[6px] ring-white shadow-[0_14px_28px_-14px_rgba(42,31,24,0.6)]',
+        toneFor(index).circle,
       )}
       style={{ width: size, height: size }}
-      animate={{ scale: tone ? 1.06 : 1 }}
-      transition={{ type: 'spring', stiffness: 300, damping: 20 }}
     >
-      <span className={clsx('font-hand leading-none', size > 60 ? 'mb-1 text-[13px]' : 'mb-0.5 text-[10px]')}>step</span>
-      <span className={clsx('font-extrabold leading-none', size > 60 ? 'text-[22px]' : 'text-[16px]')}>{index + 1}</span>
-    </motion.span>
-  )
-}
-
-/** Connector between a card and the spine — drawn while that card is hovered. */
-function Connector({ tone, from }: { tone: JourneyId | null; from: 'left' | 'right' }) {
-  return (
-    <span aria-hidden className="relative h-[2px] flex-1 bg-ink/10">
-      <motion.span
-        className={clsx('absolute inset-0', tone ? ACCENT[tone].line : 'bg-transparent', from === 'left' ? 'origin-left' : 'origin-right')}
-        initial={false}
-        animate={{ scaleX: tone ? 1 : 0 }}
-        transition={{ duration: 0.3, ease: EASE }}
-      />
+      <span className={clsx('font-hand leading-none', big ? 'mb-1 text-[15px]' : 'mb-0.5 text-[11px]')}>step</span>
+      <span className={clsx('font-extrabold leading-none', big ? 'text-[26px]' : 'text-[18px]')}>{index + 1}</span>
     </span>
   )
 }
@@ -216,54 +125,51 @@ function Connector({ tone, from }: { tone: JourneyId | null; from: 'left' | 'rig
 function ColumnTitle({ id, align }: { id: JourneyId; align: 'left' | 'right' }) {
   return (
     <div className={align === 'right' ? 'text-right' : 'text-left'}>
-      <span className="block text-[12px] font-semibold uppercase tracking-[0.18em] text-ink/45">How to</span>
-      <span className="mt-1 block font-hand text-[30px] leading-tight text-ink sm:text-[34px]">{JOURNEYS[id].title}</span>
+      <span className="block text-[12px] font-semibold uppercase tracking-[0.2em] text-ink/45">How to</span>
+      <span className="mt-1 block font-hand text-[32px] leading-tight text-ink sm:text-[36px]">{JOURNEYS[id].title}</span>
     </div>
   )
 }
 
 /* ------------------- Desktop: side by side on a spine ---------------- */
-const COLS = 'grid grid-cols-[minmax(0,1fr)_150px_minmax(0,1fr)] items-center'
+const COLS = 'grid grid-cols-[minmax(0,1fr)_200px_minmax(0,1fr)] items-center'
 
 function ParallelSteps() {
-  const [hover, setHover] = useState<Hover>(null)
-  const isOn = (id: JourneyId, i: number) => hover?.id === id && hover.index === i
   return (
-    <div className="relative mt-4 hidden lg:block" onMouseLeave={() => setHover(null)}>
-      <span aria-hidden className="absolute bottom-[70px] left-1/2 top-[118px] w-[3px] -translate-x-1/2 rounded-full bg-ink/8" />
+    <div className="relative mx-auto mt-4 hidden max-w-[1080px] lg:block">
+      {/* Centre spine with end dots */}
+      <span aria-hidden className="absolute bottom-0 left-1/2 top-0 w-[3px] -translate-x-1/2 rounded-full bg-ink/10">
+        <span className="absolute -top-1.5 left-1/2 h-3.5 w-3.5 -translate-x-1/2 rounded-full bg-verified" />
+        <span className="absolute -bottom-1.5 left-1/2 h-3.5 w-3.5 -translate-x-1/2 rounded-full bg-verified" />
+      </span>
 
-      <div className={clsx(COLS, 'pb-10')}>
+      <div className={clsx(COLS, 'pb-14 pt-8')}>
         <ColumnTitle id="family" align="left" />
         <span />
         <ColumnTitle id="kitchen" align="right" />
       </div>
 
-      <ol className="space-y-8">
+      <ol className="space-y-16 pb-10">
         {FAMILY_JOURNEY.steps.map((s, i) => {
-          const rowTone = hover && hover.index === i ? hover.id : null
+          const line = toneFor(i).line
           return (
-            <li key={s.title} className={COLS}>
-              <StepCard
-                id="family"
-                index={i}
-                on={isOn('family', i)}
-                mirrored
-                onEnter={() => setHover({ id: 'family', index: i })}
-                onLeave={() => setHover(null)}
-              />
-              <div className="flex items-center">
-                <Connector tone={rowTone === 'family' ? 'family' : null} from="right" />
-                <StepMarker index={i} tone={rowTone} />
-                <Connector tone={rowTone === 'kitchen' ? 'kitchen' : null} from="left" />
+            <motion.li
+              key={s.title}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.55, ease: EASE }}
+              className={COLS}
+            >
+              <StepText step={s} align="left" />
+              {/* Badge with offset connector lines, as in a printed step guide */}
+              <div className="relative flex items-center justify-center">
+                <span aria-hidden className={clsx('absolute left-0 top-[30%] h-[2px] w-1/2', line)} />
+                <span aria-hidden className={clsx('absolute right-0 top-[70%] h-[2px] w-1/2', line)} />
+                <StepMarker index={i} />
               </div>
-              <StepCard
-                id="kitchen"
-                index={i}
-                on={isOn('kitchen', i)}
-                onEnter={() => setHover({ id: 'kitchen', index: i })}
-                onLeave={() => setHover(null)}
-              />
-            </li>
+              <StepText step={KITCHEN_JOURNEY.steps[i]} align="right" />
+            </motion.li>
           )
         })}
       </ol>
@@ -273,18 +179,15 @@ function ParallelSteps() {
 
 /* ------------------ Phones/tablets: one journey at a time ------------ */
 function SingleJourney({ focus }: { focus: JourneyId }) {
-  const [tapped, setTapped] = useState<number | null>(null)
   return (
-    <div className="relative mt-8 lg:hidden">
-      <span aria-hidden className="absolute bottom-10 left-[26px] top-6 w-[3px] rounded-full bg-ink/8" />
-      <ol className="space-y-5">
+    <div className="relative mx-auto mt-10 max-w-[620px] lg:hidden">
+      <span aria-hidden className="absolute bottom-8 left-[29px] top-8 w-[3px] rounded-full bg-ink/10" />
+      <ol className="space-y-9">
         {JOURNEYS[focus].steps.map((s, i) => (
-          <li key={s.title} className="relative flex gap-3 sm:gap-5">
-            <div className="pt-3">
-              <StepMarker index={i} tone={tapped === i ? focus : null} size={54} />
-            </div>
-            <div className="min-w-0 flex-1">
-              <StepCard id={focus} index={i} on={tapped === i} onTap={() => setTapped((t) => (t === i ? null : i))} />
+          <li key={s.title} className="relative flex items-start gap-5">
+            <StepMarker index={i} size={60} />
+            <div className="pt-2">
+              <StepText step={s} />
             </div>
           </li>
         ))}
@@ -298,7 +201,7 @@ export default function HowItWorks() {
   const [focus, setFocus] = useState<JourneyId>('family')
 
   return (
-    <Section id="how-it-works" className="bg-white" aria-labelledby="how-it-works-heading">
+    <Section id="how-it-works" className="bg-paper" aria-labelledby="how-it-works-heading">
       <SectionHeader
         eyebrow="How it works"
         id="how-it-works-heading"
@@ -313,7 +216,6 @@ export default function HowItWorks() {
 
       <div className="lg:hidden">
         <JourneySwitch value={focus} onChange={setFocus} />
-        {/* key resets the tapped step when the journey changes */}
         <SingleJourney key={focus} focus={focus} />
       </div>
 
