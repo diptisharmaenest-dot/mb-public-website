@@ -27,7 +27,7 @@ export type KitchenLeadFields = {
   elig_age_18_plus?: string
   elig_clean_kitchen?: string
   elig_in_tricity?: string
-  elig_smartphone_whatsapp?: string
+  elig_smartphone?: string
   full_name?: string
   mobile?: string
   address?: string

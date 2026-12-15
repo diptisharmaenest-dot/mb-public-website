@@ -63,8 +63,8 @@ export default function JoinComplete({ mobile, date, time }: JoinCompleteProps) 
           </h2>
           <p className="body-copy max-w-xl !text-text-500">
             Your home interview is requested for <b className="text-ink">{formatDay(date)}, {time}</b>. Our team will
-            confirm it on WhatsApp{mobile ? <> at <b className="text-ink">{mobile}</b></> : null}, and ask for your
-            videos there.
+            call you{mobile ? <> on <b className="text-ink">{mobile}</b></> : null} to confirm it, and collect your
+            videos at the kitchen visit.
           </p>
         </div>
 
@@ -81,7 +81,7 @@ export default function JoinComplete({ mobile, date, time }: JoinCompleteProps) 
               <p className="mt-0.5 text-[13.5px] text-text-500">
                 {live
                   ? 'Tap your store below, or scan the code with your phone camera.'
-                  : 'The app is coming soon. We’ll send you the download link on WhatsApp the day it’s live.'}
+                  : 'The app is coming soon. We’ll let you know on your mobile number the day it’s live.'}
               </p>
               <div className="mt-3 flex flex-wrap items-center gap-3">
                 <StoreButton store="android" />

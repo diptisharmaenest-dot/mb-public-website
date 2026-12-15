@@ -1,6 +1,6 @@
 /**
  * Contact details shown on /contact — single place to update them.
- * Phone / WhatsApp are not published yet: add them here when ready.
+ * Phone is not published yet: add them here when ready.
  */
 export const CONTACT_EMAIL = 'hello@motherbhojan.com'
 

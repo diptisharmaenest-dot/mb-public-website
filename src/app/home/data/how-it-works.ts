@@ -60,7 +60,7 @@ export const KITCHEN_JOURNEY: HowItWorksJourney = {
     },
     {
       title: 'Tell us about your cooking',
-      body: 'Your name, WhatsApp number, area, cuisine and signature dishes.',
+      body: 'Your name, mobile number, area, cuisine and signature dishes.',
       chip: 'Application sent',
     },
     {
@@ -70,7 +70,7 @@ export const KITCHEN_JOURNEY: HowItWorksJourney = {
     },
     {
       title: 'Book your home visit',
-      body: 'Pick a time. Our team confirms on WhatsApp and guides you to your first order.',
+      body: 'Pick a time. Our team calls to confirm and guides you to your first order.',
       chip: 'Visit booked',
     },
   ],

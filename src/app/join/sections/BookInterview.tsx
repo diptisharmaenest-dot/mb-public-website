@@ -87,7 +87,7 @@ const BookInterview = ({ onBack, onSubmit, mobile }: BookInterviewProps) => {
             </div>
           </div>
 
-          <p className="mt-4 text-[12.5px] text-muted">Our team confirms your slot on WhatsApp.</p>
+          <p className="mt-4 text-[12.5px] text-muted">Our team will call you to confirm your slot.</p>
 
           {status === 'error' ? (
             <p role="alert" className="mt-4 flex items-start gap-2 text-[13px] font-semibold text-customer">

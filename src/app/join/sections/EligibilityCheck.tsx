@@ -11,7 +11,7 @@ const QUESTIONS = [
   { id: 'elig_age_18_plus', label: 'Are you 18 or older?' },
   { id: 'elig_clean_kitchen', label: 'Do you have a clean, dedicated home kitchen?' },
   { id: 'elig_in_tricity', label: 'Are you in Mohali, Chandigarh or Panchkula?' },
-  { id: 'elig_smartphone_whatsapp', label: 'Do you have a smartphone & WhatsApp?' },
+  { id: 'elig_smartphone', label: 'Do you have a smartphone?' },
 ] as const
 
 type Answer = 'yes' | 'no' | null

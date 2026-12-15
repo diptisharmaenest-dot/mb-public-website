@@ -2,6 +2,7 @@ import { createPageMetadata, ROUTES } from '@/shared/seo'
 import {
   AboutHero,
   FoundersPortraits,
+  CommunityManager,
   WomenWhoCook,
   WhatWeBelieve,
   CompanyClosing,
@@ -20,6 +21,7 @@ export default function AboutPage() {
     <>
       <AboutHero />
       <FoundersPortraits />
+      <CommunityManager />
       <WhatWeBelieve />
       <WomenWhoCook />
       <CompanyClosing />

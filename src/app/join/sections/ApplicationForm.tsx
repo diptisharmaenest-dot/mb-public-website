@@ -116,7 +116,7 @@ const ApplicationForm = ({ onNext, onBack, initial = {} }: ApplicationFormProps)
               inputMode="tel"
               autoComplete="tel"
               label="Mobile number"
-              help="on WhatsApp, so our team can reach you"
+              help="so our team can call you"
               placeholder="98765 43210"
               defaultValue={initial.mobile}
               aria-invalid={mobileError}

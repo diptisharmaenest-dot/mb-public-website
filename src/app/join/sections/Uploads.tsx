@@ -10,7 +10,7 @@ import { JOIN_CONTENT_WIDTH } from './constants'
 
 /**
  * Photos are shrunk and attached to the lead. Videos are too large for the lead form,
- * so only their file names are recorded and the team collects them on WhatsApp.
+ * so only their file names are recorded and the team collects them at the kitchen visit.
  */
 const TILES = [
   { id: 'kitchen_photo', label: 'Kitchen photo', icon: FiCamera, required: true, kind: 'photo' },
@@ -144,7 +144,7 @@ const Uploads = ({ onNext, onBack }: UploadsProps) => {
         </div>
 
         <p className="mt-4 text-center text-[12.5px] text-muted">
-          Photos are sent with your application. For videos, our team will ask you to share them on WhatsApp.
+          Photos are sent with your application. Our team will collect your videos at the kitchen visit.
         </p>
 
         <label className="mt-6 flex items-start gap-3 text-left">
