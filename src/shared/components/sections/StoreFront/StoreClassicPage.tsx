@@ -6,7 +6,7 @@ import Image, { type StaticImageData } from 'next/image'
 import Link from 'next/link'
 import clsx from 'clsx'
 import { LuArrowLeft, LuCalendarDays, LuChefHat, LuMapPin, LuPlay, LuShare2, LuStar, LuTruck, LuUtensils } from 'react-icons/lu'
-import { mLogo } from '@/assets'
+import { mbLogoRed, mLogo } from '@/assets'
 import { ROUTES } from '@/shared/seo'
 import type { StoreFrontCategory } from './StoreFront'
 import { CartPill, QtyControl, useStoreCart } from './cart'
@@ -161,7 +161,8 @@ export default function StoreClassicPage({ name, byLine, description, avatar, co
               variant="none"
               className="mt-2 inline-flex cursor-pointer items-center gap-2 rounded-[10px] bg-gradient-to-b from-customer to-partner px-4 py-2.5 text-[13px] font-semibold !text-white shadow-[0_10px_20px_-10px_rgba(219,26,26,0.7)] transition hover:-translate-y-0.5"
             >
-              Let&apos;s get <span className="font-hand text-[17px] font-normal leading-none">Mother Bhojan</span>
+              Let&apos;s get
+              <Image src={mbLogoRed} alt="Mother Bhojan" className="h-[19px] w-auto brightness-0 invert" />
             </OpenKitchenButton>
           </div>
         </aside>

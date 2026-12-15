@@ -311,7 +311,9 @@ export default function StoreFront(props: StoreFrontProps) {
           <p className="min-w-0 text-[16px] font-semibold leading-snug sm:text-[18px]">
             Order from <span className="text-ink">{name}</span>
             <span className="block text-[14.5px] font-medium text-ink/65 sm:text-[15.5px]">
-              on the <span className="font-hand text-[22px] font-normal leading-none text-partner sm:text-[24px]">Mother Bhojan app</span>
+              on the{' '}
+              <Image src={mbLogoRed} alt="Mother Bhojan" className="mx-0.5 inline-block h-[19px] w-auto align-[-3px] sm:h-[21px]" />{' '}
+              app
             </span>
           </p>
         </div>
