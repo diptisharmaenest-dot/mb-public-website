@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import OpenKitchenButton from '@/shared/components/ui/OpenKitchenButton'
 import Image, { type StaticImageData } from 'next/image'
 import clsx from 'clsx'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -320,15 +321,14 @@ export default function HowItWorks() {
         <DownloadAppButton source="home-how-it-works" openLabel="Order now" variant="customer" size="md" className="px-8">
           Order now
         </DownloadAppButton>
-        <DownloadAppButton
+        <OpenKitchenButton
           source="home-how-it-works-kitchen"
-          openLabel="Open the app"
           variant="none"
           className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-verified bg-white/80 font-semibold text-ink transition hover:-translate-y-0.5 hover:bg-verified-pill px-6 py-3 text-[15px]"
         >
           <LuChefHat className="h-5 w-5 text-verified-dark" aria-hidden />
           Open your kitchen
-        </DownloadAppButton>
+        </OpenKitchenButton>
       </div>
     </Section>
   )

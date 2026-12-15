@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import OpenKitchenButton from '@/shared/components/ui/OpenKitchenButton'
 import { LuArrowRight, LuChefHat, LuCircleCheck, LuShoppingBasket } from 'react-icons/lu'
 import { DownloadAppButton } from '@/components'
 import { EASE } from '@/shared/lib/motion'
@@ -66,16 +67,15 @@ export default function HeroV2() {
             Order Home Food
             <LuArrowRight className="h-4.5 w-4.5" aria-hidden />
           </DownloadAppButton>
-          <DownloadAppButton
+          <OpenKitchenButton
             source="homev2-hero-kitchen"
-            openLabel="Open Your Kitchen"
             variant="none"
             className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-verified bg-white/70 px-7 py-3 text-[16px] font-semibold text-ink transition hover:bg-verified-pill"
           >
             <LuChefHat className="h-5 w-5 text-verified-dark" aria-hidden />
             Open Your Kitchen
             <LuArrowRight className="h-4.5 w-4.5" aria-hidden />
-          </DownloadAppButton>
+          </OpenKitchenButton>
         </motion.div>
       </div>
     </section>

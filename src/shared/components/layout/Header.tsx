@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import OpenKitchenButton from '@/shared/components/ui/OpenKitchenButton'
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
@@ -142,15 +143,14 @@ const Header = () => {
                 />
               ))}
             </nav>
-            <DownloadAppButton
+            <OpenKitchenButton
               source="header-kitchen"
-              openLabel="Open the app"
               variant="none"
               className="ml-3 inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-[12px] border-2 border-verified bg-white/80 px-4 text-[13px] font-bold text-ink transition hover:bg-verified-pill"
             >
               <LuChefHat className="h-4 w-4 text-verified-dark" aria-hidden />
               Open your kitchen
-            </DownloadAppButton>
+            </OpenKitchenButton>
             <DownloadAppButton
               source="header"
               openLabel="Order now"
@@ -191,16 +191,15 @@ const Header = () => {
                 onClick={() => setOpen(false)}
               />
             ))}
-            <DownloadAppButton
+            <OpenKitchenButton
               source="header-mobile-menu-kitchen"
-              openLabel="Open the app"
               variant="none"
               className="mt-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-[12px] border-2 border-verified py-2.5 text-[14px] font-bold text-ink"
               onClick={() => setOpen(false)}
             >
               <LuChefHat className="h-4 w-4 text-verified-dark" aria-hidden />
               Open your kitchen
-            </DownloadAppButton>
+            </OpenKitchenButton>
             <DownloadAppButton
               source="header-mobile-menu"
               openLabel="Order now"

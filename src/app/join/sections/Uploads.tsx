@@ -4,20 +4,36 @@ import { useState } from 'react'
 import type { IconType } from 'react-icons'
 import { FiArrowRight, FiCamera, FiCheckCircle, FiFilm, FiUser, FiVideo } from 'react-icons/fi'
 import { Button, CARD_GRID_GAP, HEADER_TO_BODY_GAP, RADIUS_CARD, RADIUS_DEFAULT, Section, SectionHeader } from '@/components'
+import { compressPhoto } from '@/features/kitchenLeads'
 import BackButton from './BackButton'
 import { JOIN_CONTENT_WIDTH } from './constants'
 
+/**
+ * Photos are shrunk and attached to the lead. Videos are too large for the lead form,
+ * so only their file names are recorded and the team collects them on WhatsApp.
+ */
 const TILES = [
-  { id: 'kitchenPhoto', label: 'Kitchen photo', icon: FiCamera, required: true },
-  { id: 'kitchenVideo', label: 'Kitchen video', icon: FiVideo, required: true },
-  { id: 'selfPhoto', label: 'Photo of you', icon: FiUser, required: true },
-  { id: 'cookingVideo', label: '60s cooking video', icon: FiFilm, required: false },
+  { id: 'kitchen_photo', label: 'Kitchen photo', icon: FiCamera, required: true, kind: 'photo' },
+  { id: 'kitchen_video', label: 'Kitchen video', icon: FiVideo, required: true, kind: 'video' },
+  { id: 'self_photo', label: 'Photo of you', icon: FiUser, required: true, kind: 'photo' },
+  { id: 'cooking_video', label: '60s cooking video', icon: FiFilm, required: false, kind: 'video' },
 ] as const
+
+type TileId = (typeof TILES)[number]['id']
+
+export type UploadValues = {
+  kitchen_photo: Blob | null
+  self_photo: Blob | null
+  kitchen_video_file: string
+  cooking_video_file: string
+  consent: 'yes'
+}
 
 function UploadTile({
   label,
   icon: Icon,
   required,
+  accept,
   fileName,
   onFileChange,
   hasError,
@@ -25,8 +41,9 @@ function UploadTile({
   label: string
   icon: IconType
   required: boolean
+  accept: string
   fileName: string | null
-  onFileChange: (name: string | null) => void
+  onFileChange: (file: File | null) => void
   hasError: boolean
 }) {
   return (
@@ -37,9 +54,9 @@ function UploadTile({
     >
       <input
         type="file"
-        accept={required ? 'image/*,video/*' : 'video/*'}
+        accept={accept}
         className="sr-only"
-        onChange={(event) => onFileChange(event.target.files?.[0]?.name ?? null)}
+        onChange={(event) => onFileChange(event.target.files?.[0] ?? null)}
       />
       <div className={`flex h-12 w-12 items-center justify-center ${RADIUS_DEFAULT} bg-customer/10 text-customer`}>
         <Icon className="h-6 w-6" aria-hidden />
@@ -63,25 +80,38 @@ function UploadTile({
 }
 
 type UploadsProps = {
-  onNext: () => void
+  onNext: (values: UploadValues) => void
   onBack: () => void
 }
 
 const Uploads = ({ onNext, onBack }: UploadsProps) => {
-  const [files, setFiles] = useState<Record<string, string | null>>({})
+  const [files, setFiles] = useState<Partial<Record<TileId, File | null>>>({})
   const [consent, setConsent] = useState(false)
   const [showError, setShowError] = useState(false)
+  const [preparing, setPreparing] = useState(false)
 
   const missingRequired = TILES.some((tile) => tile.required && !files[tile.id])
   const isComplete = !missingRequired && consent
 
-  const handleContinue = () => {
+  const handleContinue = async () => {
     if (!isComplete) {
       setShowError(true)
       return
     }
     setShowError(false)
-    onNext()
+    setPreparing(true)
+    const [kitchenPhoto, selfPhoto] = await Promise.all([
+      files.kitchen_photo ? compressPhoto(files.kitchen_photo) : null,
+      files.self_photo ? compressPhoto(files.self_photo) : null,
+    ])
+    setPreparing(false)
+    onNext({
+      kitchen_photo: kitchenPhoto,
+      self_photo: selfPhoto,
+      kitchen_video_file: files.kitchen_video?.name ?? '',
+      cooking_video_file: files.cooking_video?.name ?? '',
+      consent: 'yes',
+    })
   }
 
   return (
@@ -105,12 +135,17 @@ const Uploads = ({ onNext, onBack }: UploadsProps) => {
               label={tile.label}
               icon={tile.icon}
               required={tile.required}
-              fileName={files[tile.id] ?? null}
-              onFileChange={(name) => setFiles((prev) => ({ ...prev, [tile.id]: name }))}
+              accept={tile.kind === 'photo' ? 'image/*' : 'video/*'}
+              fileName={files[tile.id]?.name ?? null}
+              onFileChange={(file) => setFiles((prev) => ({ ...prev, [tile.id]: file }))}
               hasError={showError && tile.required && !files[tile.id]}
             />
           ))}
         </div>
+
+        <p className="mt-4 text-center text-[12.5px] text-muted">
+          Photos are sent with your application. For videos, our team will ask you to share them on WhatsApp.
+        </p>
 
         <label className="mt-6 flex items-start gap-3 text-left">
           <input
@@ -133,8 +168,15 @@ const Uploads = ({ onNext, onBack }: UploadsProps) => {
 
         <div className="mt-6 flex items-center justify-between">
           <BackButton onClick={onBack} />
-          <Button type="button" variant="partner" size="md" onClick={handleContinue} className="inline-flex items-center gap-2">
-            Continue
+          <Button
+            type="button"
+            variant="partner"
+            size="md"
+            onClick={handleContinue}
+            disabled={preparing}
+            className="inline-flex items-center gap-2"
+          >
+            {preparing ? 'Preparing photos…' : 'Continue'}
             <FiArrowRight className="h-4 w-4" aria-hidden />
           </Button>
         </div>

@@ -1,6 +1,7 @@
 export { default as Button } from './Button';
 export type { ButtonProps, ButtonVariant } from './Button';
 export { default as DownloadAppButton } from './DownloadAppButton';
+export { default as OpenKitchenButton } from './OpenKitchenButton';
 export { default as CustomDropdown } from './CustomDropdown';
 export type { CustomDropdownProps, DropdownOption } from './CustomDropdown';
 export { default as VerifiedSeal } from './VerifiedSeal';

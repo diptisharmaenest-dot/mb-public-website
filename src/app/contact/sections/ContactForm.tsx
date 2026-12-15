@@ -1,12 +1,13 @@
 'use client'
 
 import { useId, useState } from 'react'
+import OpenKitchenButton from '@/shared/components/ui/OpenKitchenButton'
 import type { ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import clsx from 'clsx'
 import { FiArrowRight, FiCheck, FiSend } from 'react-icons/fi'
 import { LuChefHat, LuMessageCircle, LuPackage, LuUtensils } from 'react-icons/lu'
-import { Button, DownloadAppButton } from '@/components'
+import { Button } from '@/components'
 import { submitContactMessage, type ContactTopic } from '@/features/contact'
 import { EASE } from '@/shared/lib/motion'
 
@@ -265,10 +266,10 @@ const ContactForm = () => {
                   <p className="text-[13.5px] font-medium text-white/85">
                     Ready to start? Download the Mother Bhojan app to set up your kitchen.
                   </p>
-                  <DownloadAppButton source="contact-kitchen" openLabel="Open the app" variant="verified" size="sm" className="shrink-0">
+                  <OpenKitchenButton source="contact-kitchen" variant="verified" size="sm" className="shrink-0">
                     Open your kitchen
                     <FiArrowRight className="h-4 w-4" aria-hidden />
-                  </DownloadAppButton>
+                  </OpenKitchenButton>
                 </div>
               </motion.div>
             ) : null}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>Forms</title>
+</head>
+<body>
+  <!--
+    Netlify Forms definition — not a page anyone visits.
+    Netlify reads this file at deploy time to learn the "kitchen-lead" form's fields.
+    The /join wizard posts here (src/features/kitchenLeads). Keep fields in sync.
+  -->
+  <form name="kitchen-lead" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input name="bot-field">
+    <input name="lead_id">
+    <input name="stage">
+    <input name="source">
+    <input name="submitted_at">
+    <input name="elig_age_18_plus">
+    <input name="elig_clean_kitchen">
+    <input name="elig_in_tricity">
+    <input name="elig_smartphone_whatsapp">
+    <input name="full_name">
+    <input name="mobile">
+    <input name="address">
+    <input name="pin_code">
+    <input name="family_supportive">
+    <input name="orders_capacity">
+    <input name="monthly_earning_goal">
+    <input name="cuisine">
+    <input name="signature_dishes">
+    <textarea name="why_join"></textarea>
+    <input type="file" name="kitchen_photo">
+    <input type="file" name="self_photo">
+    <input name="kitchen_video_file">
+    <input name="cooking_video_file">
+    <input name="consent">
+    <input name="interview_date">
+    <input name="interview_time">
+  </form>
+</body>
+</html>

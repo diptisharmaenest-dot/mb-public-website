@@ -1,11 +1,11 @@
 'use client'
 
 import { useRef } from 'react'
+import OpenKitchenButton from '@/shared/components/ui/OpenKitchenButton'
 import Image from 'next/image'
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import {
   compactAccentLine,
-  DownloadAppButton,
   Section,
   SectionHeader,
 } from '@/components'
@@ -47,9 +47,9 @@ const KitchenDashboard = () => {
             }),
           ]}
           action={
-            <DownloadAppButton source="home-v2-kitchen-dashboard" openLabel="Open the app" variant="partner" className="mt-8">
+            <OpenKitchenButton source="home-v2-kitchen-dashboard" variant="partner" className="mt-8">
               See your kitchen store
-            </DownloadAppButton>
+            </OpenKitchenButton>
           }
           description="From your own kitchen, with your name on every order. We handle customers, packaging, FSSAI registration and delivery — you cook."
         />

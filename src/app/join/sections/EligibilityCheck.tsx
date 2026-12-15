@@ -6,21 +6,33 @@ import { Button, HEADER_TO_BODY_GAP, RADIUS_CARD, RADIUS_DEFAULT, Section, Secti
 import { JOIN_CONTENT_WIDTH } from './constants'
 import YesNoToggle from './YesNoToggle'
 
+/** Ids double as the lead-sheet column names (see public/__forms.html). */
 const QUESTIONS = [
-  { id: 'age', label: 'Are you 18 or older?' },
-  { id: 'kitchen', label: 'Do you have a clean, dedicated home kitchen?' },
-  { id: 'location', label: 'Are you in Mohali, Chandigarh or Panchkula?' },
-  { id: 'phone', label: 'Do you have a smartphone & WhatsApp?' },
+  { id: 'elig_age_18_plus', label: 'Are you 18 or older?' },
+  { id: 'elig_clean_kitchen', label: 'Do you have a clean, dedicated home kitchen?' },
+  { id: 'elig_in_tricity', label: 'Are you in Mohali, Chandigarh or Panchkula?' },
+  { id: 'elig_smartphone_whatsapp', label: 'Do you have a smartphone & WhatsApp?' },
 ] as const
 
 type Answer = 'yes' | 'no' | null
 
+export type EligibilityAnswers = Record<(typeof QUESTIONS)[number]['id'], 'yes' | 'no'>
+
 type EligibilityCheckProps = {
-  onNext: () => void
+  onNext: (answers: EligibilityAnswers) => void
+  /** Answers already given, when she comes back to this step. */
+  initial?: Partial<Record<string, string>>
 }
 
-const EligibilityCheck = ({ onNext }: EligibilityCheckProps) => {
-  const [answers, setAnswers] = useState<Record<string, Answer>>({ age: 'yes' })
+const EligibilityCheck = ({ onNext, initial }: EligibilityCheckProps) => {
+  const [answers, setAnswers] = useState<Record<string, Answer>>(() => {
+    const start: Record<string, Answer> = { elig_age_18_plus: 'yes' }
+    for (const q of QUESTIONS) {
+      const v = initial?.[q.id]
+      if (v === 'yes' || v === 'no') start[q.id] = v
+    }
+    return start
+  })
   const [showError, setShowError] = useState(false)
 
   const isComplete = QUESTIONS.every((q) => answers[q.id] === 'yes' || answers[q.id] === 'no')
@@ -31,7 +43,7 @@ const EligibilityCheck = ({ onNext }: EligibilityCheckProps) => {
       return
     }
     setShowError(false)
-    onNext()
+    onNext(answers as EligibilityAnswers)
   }
 
   return (

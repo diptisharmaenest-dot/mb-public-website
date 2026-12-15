@@ -28,14 +28,39 @@ function TextField({ label, help, ...props }: TextFieldProps) {
   )
 }
 
-type ApplicationFormProps = {
-  onNext: () => void
-  onBack: () => void
+/** Field names double as the lead-sheet column names (see public/__forms.html). */
+export type ApplicationValues = {
+  full_name: string
+  mobile: string
+  address: string
+  pin_code: string
+  family_supportive: 'yes' | 'no'
+  orders_capacity: string
+  monthly_earning_goal: string
+  cuisine: string
+  signature_dishes: string
+  why_join: string
 }
 
-const ApplicationForm = ({ onNext, onBack }: ApplicationFormProps) => {
-  const [familySupportive, setFamilySupportive] = useState<'yes' | 'no' | null>(null)
+type ApplicationFormProps = {
+  onNext: (values: ApplicationValues) => void
+  onBack: () => void
+  /** Values already entered, when she comes back to this step. */
+  initial?: Partial<Record<keyof ApplicationValues, string>>
+}
+
+/** Indian mobile: 10 digits starting 6–9, optional +91 / 0 prefix. */
+function normaliseMobile(raw: string): string | null {
+  const digits = raw.replace(/[\s-]/g, '').replace(/^(\+?91|0)/, '')
+  return /^[6-9]\d{9}$/.test(digits) ? digits : null
+}
+
+const ApplicationForm = ({ onNext, onBack, initial = {} }: ApplicationFormProps) => {
+  const [familySupportive, setFamilySupportive] = useState<'yes' | 'no' | null>(
+    initial.family_supportive === 'yes' || initial.family_supportive === 'no' ? initial.family_supportive : null,
+  )
   const [familyError, setFamilyError] = useState(false)
+  const [mobileError, setMobileError] = useState(false)
 
   return (
     <Section id="application" aria-labelledby="application-heading" className="bg-paper">
@@ -53,20 +78,77 @@ const ApplicationForm = ({ onNext, onBack }: ApplicationFormProps) => {
         <form
           onSubmit={(event) => {
             event.preventDefault()
-            if (!familySupportive) {
-              setFamilyError(true)
-              return
-            }
-            setFamilyError(false)
-            onNext()
+            const data = new FormData(event.currentTarget)
+            const get = (key: string) => String(data.get(key) ?? '').trim()
+            const mobile = normaliseMobile(get('mobile'))
+            setMobileError(!mobile)
+            setFamilyError(!familySupportive)
+            if (!mobile || !familySupportive) return
+            onNext({
+              full_name: get('full_name'),
+              mobile,
+              address: get('address'),
+              pin_code: get('pin_code'),
+              family_supportive: familySupportive,
+              orders_capacity: get('orders_capacity'),
+              monthly_earning_goal: get('monthly_earning_goal'),
+              cuisine: get('cuisine'),
+              signature_dishes: get('signature_dishes'),
+              why_join: get('why_join'),
+            })
           }}
           className="flex flex-col gap-5 text-left"
         >
-          <TextField label="Full name" help="shown as “Chef [Name]”" placeholder="e.g. Sunita Sharma" required />
+          <TextField
+            name="full_name"
+            label="Full name"
+            help="shown as “Chef [Name]”"
+            placeholder="e.g. Sunita Sharma"
+            autoComplete="name"
+            defaultValue={initial.full_name}
+            required
+          />
+
+          <div>
+            <TextField
+              name="mobile"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              label="Mobile number"
+              help="on WhatsApp, so our team can reach you"
+              placeholder="98765 43210"
+              defaultValue={initial.mobile}
+              aria-invalid={mobileError}
+              onChange={() => mobileError && setMobileError(false)}
+              required
+            />
+            {mobileError ? (
+              <p className="mt-2 text-[12.5px] font-semibold text-customer">Please enter a 10-digit mobile number.</p>
+            ) : null}
+          </div>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <TextField label="Address & sector" placeholder="House, sector" required />
-            <TextField label="PIN code" help="confirms 5 km band" placeholder="160055" required />
+            <TextField
+              name="address"
+              label="Address & sector"
+              placeholder="House, sector"
+              autoComplete="street-address"
+              defaultValue={initial.address}
+              required
+            />
+            <TextField
+              name="pin_code"
+              label="PIN code"
+              help="confirms 5 km band"
+              placeholder="160055"
+              inputMode="numeric"
+              pattern="\d{6}"
+              title="6-digit PIN code"
+              autoComplete="postal-code"
+              defaultValue={initial.pin_code}
+              required
+            />
           </div>
 
           <div>
@@ -88,20 +170,47 @@ const ApplicationForm = ({ onNext, onBack }: ApplicationFormProps) => {
           </div>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <TextField label="Orders you can comfortably prep at once" placeholder="e.g. 10–15" required />
-            <TextField label="Monthly earning you hope for" placeholder="Amount in ₹" required />
+            <TextField
+              name="orders_capacity"
+              label="Orders you can comfortably prep at once"
+              placeholder="e.g. 10–15"
+              defaultValue={initial.orders_capacity}
+              required
+            />
+            <TextField
+              name="monthly_earning_goal"
+              label="Monthly earning you hope for"
+              placeholder="Amount in ₹"
+              defaultValue={initial.monthly_earning_goal}
+              required
+            />
           </div>
 
-          <TextField label="Speciality cuisine" placeholder="e.g. North Indian vegetarian" required />
           <TextField
+            name="cuisine"
+            label="Speciality cuisine"
+            placeholder="e.g. North Indian vegetarian"
+            defaultValue={initial.cuisine}
+            required
+          />
+          <TextField
+            name="signature_dishes"
             label="Your three signature dishes"
             placeholder="Dal makhani, rajma chawal, roti & sabzi"
+            defaultValue={initial.signature_dishes}
             required
           />
 
           <label className="flex flex-col gap-1.5">
             <span className="text-[13px] font-bold text-ink">Why are you joining Mother Bhojan?</span>
-            <textarea rows={4} placeholder="In your own words…" className={inputClass} required />
+            <textarea
+              name="why_join"
+              rows={4}
+              placeholder="In your own words…"
+              className={inputClass}
+              defaultValue={initial.why_join}
+              required
+            />
           </label>
 
           <div className="mt-3 flex items-center justify-between">

@@ -160,11 +160,10 @@ export const ABOUT_PORTAL_CTAS: [PortalCtaItem, PortalCtaItem] = [
   {
     eyebrow: 'For cooks',
     title: 'Cook from home?',
-    body: 'Get the app, tell us about your kitchen — our team will guide you from there.',
+    body: 'Apply in four short steps — our team will guide you from there.',
     ctaLabel: 'Open a Kitchen',
-    href: ROUTES.partners,
+    href: `${ROUTES.join}?from=about-cook-card`,
     variant: 'partner',
-    appDownload: true,
   },
 ]
 
@@ -183,9 +182,8 @@ export const FAQ_PORTAL_CTAS: [PortalCtaItem, PortalCtaItem] = [
     title: 'Cook from home?',
     body: 'Open your own store — your name, your menu, your prices.',
     ctaLabel: 'Open a Kitchen',
-    href: ROUTES.partners,
+    href: `${ROUTES.join}?from=faq-cook-card`,
     variant: 'partner',
-    appDownload: true,
   },
 ]
 

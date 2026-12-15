@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import OpenKitchenButton from '@/shared/components/ui/OpenKitchenButton'
 import { motion } from 'framer-motion'
 import { LuChefHat } from 'react-icons/lu'
 // Background video removed (plain light hero). Videos kept in assets: hero_light_kitchen.mp4, hero_kitchen_loop.mp4, hero_bg.mp4.
@@ -150,15 +151,14 @@ const Hero = () => {
               Order now
             </DownloadAppButton>
             {/* Kitchen-owner CTA — app popup until the kitchen app is live */}
-            <DownloadAppButton
+            <OpenKitchenButton
               source="home-hero-kitchen"
-              openLabel="Open the app"
               variant="none"
               className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-verified bg-white/80 font-semibold text-ink transition hover:-translate-y-0.5 hover:bg-verified-pill px-7 py-[14px] text-[17px] sm:min-w-[240px]"
             >
               <LuChefHat className="h-5 w-5 text-verified-dark" aria-hidden />
               Open your kitchen
-            </DownloadAppButton>
+            </OpenKitchenButton>
           </div>
           {/* "Meet our cooks" hidden — #mothers anchor has no target on the page. */}
           <p className="mt-4 inline-flex items-center gap-2 text-[14px] font-medium text-ink/70">

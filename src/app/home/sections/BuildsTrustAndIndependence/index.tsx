@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import OpenKitchenButton from '@/shared/components/ui/OpenKitchenButton'
 import { LuChefHat } from 'react-icons/lu'
 import { DownloadAppButton, Section, SectionHeader, compactAccentLine, HEADER_TO_SUBROW_GAP } from '@/components'
 import { EASE } from '@/shared/lib/motion'
@@ -44,15 +45,14 @@ export default function BuildsTrustAndIndependence() {
           </DownloadAppButton>
 
           {/* Kitchen-owner CTA — app popup until the kitchen app is live */}
-          <DownloadAppButton
+          <OpenKitchenButton
             source="home-bottom-banner-kitchen"
-            openLabel="Open the app"
             variant="none"
             className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-verified-dark bg-white/70 px-7 py-[10px] text-[15.5px] font-bold !text-ink transition-all hover:bg-white active:scale-95"
           >
             <LuChefHat className="h-5 w-5 text-verified-dark" aria-hidden />
             Open your kitchen
-          </DownloadAppButton>
+          </OpenKitchenButton>
         </div>
 
         <p className="mt-6 text-[14px] font-normal  tracking-tight">

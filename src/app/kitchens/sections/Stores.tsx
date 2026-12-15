@@ -1,6 +1,7 @@
 "use client";
 
 import { memo, useCallback, useMemo, useRef, useState } from "react";
+import OpenKitchenButton from '@/shared/components/ui/OpenKitchenButton'
 import Image from "next/image";
 import Link from "next/link";
 import clsx from "clsx";
@@ -353,15 +354,14 @@ function OpenYourStoreBand() {
           Your name on the door, your menu, your prices.
         </p>
       </div>
-      <DownloadAppButton
+      <OpenKitchenButton
         source="kitchens-list-band"
-        openLabel="Open the app"
         variant="customer"
         size="md"
         className="shrink-0 px-6"
       >
         Open your kitchen
-      </DownloadAppButton>
+      </OpenKitchenButton>
     </div>
   );
 }
