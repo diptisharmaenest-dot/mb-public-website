@@ -32,7 +32,7 @@ export default function HomePage() {
           <FamiliesReview />         ("Dinner tonight, from kitchen you can trust")
           <EveryOrderChangesLives /> ("Every order has two sides") */}
       <HowItWorks />
-      {/* Appears automatically once the back-end has a real kitchen. */}
+      {/* Sample kitchen: shows home chefs what their own store looks like. */}
       <LiveYourNameOnTheDoor design="classic" />
       <BiodegradablePackaging />
       <DaughtersPromise />

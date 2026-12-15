@@ -68,7 +68,7 @@ export type StoreFrontProps = {
    * 2 = cook's brand first, "Powered by Mother Bhojan" logo at the bottom (Cookin-style).
    */
   variant?: 1 | 2
-  /** Example store (Ananya's Kitchen) — shows the welcome banner. */
+  /** Example store (Kiran's Kitchen) — shows the welcome banner. */
   isDemo?: boolean
   /** Cook's first name, for the example store's welcome banner. */
   ownerName?: string
@@ -120,6 +120,7 @@ export default function StoreFront(props: StoreFrontProps) {
     ownerName,
     schedule,
     cookName,
+    isDemo = false,
   } = props
   const cats = useMemo(() => categories.filter((c) => c.dishes.length > 0), [categories])
   const [active, setActive] = useState(0)
@@ -167,7 +168,7 @@ export default function StoreFront(props: StoreFrontProps) {
         </div>
       ) : null}
 
-      {mode === 'page' ? <StoreWelcome cookName={cookName || ownerName || name} storeName={name} avatar={avatar} city={city} /> : null}
+      {mode === 'page' ? <StoreWelcome cookName={cookName || ownerName || name} storeName={name} avatar={avatar} city={city} sample={isDemo} /> : null}
 
       {/* Banner */}
       <div className="relative overflow-hidden rounded-[22px] bg-[#1d1611] sm:rounded-[26px]">

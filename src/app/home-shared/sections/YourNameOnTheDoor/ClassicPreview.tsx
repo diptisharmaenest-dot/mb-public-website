@@ -6,7 +6,7 @@ import { demoPreviewMenu, demoStoreDetail } from '@/app/kitchens/demo-store'
 
 /**
  * Main Home "Your name on the door" preview — classic store card inside a
- * browser frame. Same content as the Ananya's Kitchen example page it opens
+ * browser frame. Same content as the Kiran's Kitchen example page it opens
  * (cover, description, dishes); the kitchen name + URL update as you type.
  */
 const W = 855

@@ -41,7 +41,7 @@ export function ScheduleModal({
 }: {
   open: boolean
   onClose: () => void
-  /** e.g. "Ananya" — used in the title. */
+  /** e.g. "Kiran" — used in the title. */
   cookName: string
   /** Missing → the schedule is only available in the app. */
   schedule?: WeeklySchedule

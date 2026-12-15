@@ -2,7 +2,9 @@
 
 import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { Section } from '@/components'
+import { LuMessageCircle, LuUsers } from 'react-icons/lu'
+import { FiCheck } from 'react-icons/fi'
+import { OpenKitchenButton, Section } from '@/components'
 import { amarJyoti, jagdeep } from '@/assets/images'
 import { EASE } from '@/shared/lib/motion'
 
@@ -23,11 +25,69 @@ const FOUNDERS = [
   },
 ] as const
 
+/** What the community manager does for each home chef — no photo until a real one is shared. */
+const COMMUNITY_DUTIES = [
+  'Your first call after you apply',
+  'Sets up your kitchen visit',
+  'Answers questions on WhatsApp',
+] as const
+
+function CommunityManagerCard() {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
+      aria-labelledby="community-manager-heading"
+      className="mt-3 sm:mt-4 lg:mt-5 flex flex-col gap-5 rounded-[16px] sm:rounded-[20px] border border-[#E6DDD0] bg-surface p-5 shadow-[0_12px_28px_rgba(0,0,0,0.05)] sm:p-6 lg:flex-row lg:items-center lg:gap-8 lg:p-7"
+    >
+      <div className="flex items-center gap-4 lg:min-w-0 lg:flex-1">
+        <span
+          aria-hidden
+          className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-verified-pill text-verified-dark sm:h-16 sm:w-16"
+        >
+          <LuUsers className="h-6 w-6 sm:h-7 sm:w-7" />
+          <span className="absolute -bottom-0.5 -right-0.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-surface bg-partner text-white">
+            <LuMessageCircle className="h-3 w-3" />
+          </span>
+        </span>
+        <div className="min-w-0">
+          <p className="font-jakarta text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-verified-text">
+            For home chefs
+          </p>
+          <h2 id="community-manager-heading" className="mt-0.5 font-jakarta text-[18px] sm:text-[20px] font-bold tracking-tight text-ink">
+            Community Manager
+          </h2>
+          <p className="mt-1 font-jakarta text-[13.5px] sm:text-[14px] leading-relaxed text-ink/65">
+            One person from our team who looks after every home chef — from your first question to your hundredth order.
+          </p>
+        </div>
+      </div>
+
+      <ul className="flex flex-col gap-2 sm:flex-row sm:flex-wrap lg:max-w-[340px] lg:flex-col lg:flex-nowrap">
+        {COMMUNITY_DUTIES.map((duty) => (
+          <li key={duty} className="flex items-center gap-2 font-jakarta text-[13px] font-semibold text-ink/80">
+            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-verified text-white" aria-hidden>
+              <FiCheck className="h-3 w-3 stroke-[3]" />
+            </span>
+            {duty}
+          </li>
+        ))}
+      </ul>
+
+      <OpenKitchenButton source="about-community-manager" size="md" className="w-full shrink-0 sm:w-auto sm:self-start lg:self-center">
+        Open your kitchen
+      </OpenKitchenButton>
+    </motion.article>
+  )
+}
+
 const FoundersPortraits = () => {
   return (
     <Section
       id="founders-portraits"
-      aria-label="The founders"
+      aria-label="The team"
       
     >
       <div className="grid w-full grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
@@ -56,16 +116,17 @@ const FoundersPortraits = () => {
                 </p>
                 <p className="mt-0.5 font-jakarta text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.14em] text-yellow/90">
                   {founder.role}
-                  <span className="mx-1.5 text-white/35" aria-hidden>
+                  <span className="mx-1.5 hidden text-white/35 sm:inline" aria-hidden>
                     ·
                   </span>
-                  {founder.focus}
+                  <span className="hidden sm:inline">{founder.focus}</span>
                 </p>
               </figcaption>
             </div>
           </motion.figure>
         ))}
       </div>
+      <CommunityManagerCard />
     </Section>
   )
 }

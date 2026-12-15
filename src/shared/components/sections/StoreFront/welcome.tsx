@@ -2,7 +2,7 @@
 
 import Image, { type StaticImageData } from 'next/image'
 import { motion } from 'framer-motion'
-import { LuChefHat, LuLeaf, LuMapPin } from 'react-icons/lu'
+import { LuChefHat, LuLeaf, LuMapPin, LuStore } from 'react-icons/lu'
 import { MdVerified } from 'react-icons/md'
 
 /**
@@ -14,12 +14,15 @@ export function StoreWelcome({
   avatar,
   city,
   storeName,
+  sample = false,
 }: {
   cookName: string
   /** Store name — used as the title when the cook's own name isn't known. */
   storeName?: string
   avatar?: string | StaticImageData | null
   city: string
+  /** Sample store: show a "Sample store" tag instead of the verified badge. */
+  sample?: boolean
 }) {
   return (
     <motion.div
@@ -42,7 +45,10 @@ export function StoreWelcome({
         </span>
 
         <div className="min-w-0 flex-1">
-          <p className="text-[11.5px] font-semibold uppercase tracking-[0.2em] text-[#FFE9B8]">Namaste!</p>
+          <p className="text-[11.5px] font-semibold uppercase tracking-[0.2em] text-[#FFE9B8]">
+            {sample ? <span className="md:hidden">Sample store · </span> : null}
+            Namaste!
+          </p>
           <p className="font-hand text-[24px] leading-[1.3] sm:text-[32px]">{storeName && cookName === storeName ? `${storeName} welcomes you` : `${cookName}’s store welcomes you`}</p>
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-white/85 sm:text-[14px]">
             <span>Freshly cooked in a real home kitchen, for every order</span>
@@ -53,7 +59,15 @@ export function StoreWelcome({
         </div>
 
         <span className="hidden shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-[#55702c] shadow-sm md:inline-flex">
-          <MdVerified className="h-4 w-4 text-verified" aria-hidden /> Verified home kitchen
+          {sample ? (
+            <>
+              <LuStore className="h-4 w-4 text-verified" aria-hidden /> Sample store
+            </>
+          ) : (
+            <>
+              <MdVerified className="h-4 w-4 text-verified" aria-hidden /> Verified home kitchen
+            </>
+          )}
         </span>
       </div>
     </motion.div>

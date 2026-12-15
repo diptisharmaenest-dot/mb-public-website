@@ -6,7 +6,7 @@ import { demoPreviewMenu, demoStoreDetail } from '@/app/kitchens/demo-store'
 
 /**
  * Home v2 "Your name on the door" preview: the new store design with the same
- * content as the Ananya's Kitchen example page it opens; the kitchen name
+ * content as the Kiran's Kitchen example page it opens; the kitchen name
  * updates as people type. Rendered at a fixed design width and scaled to fit.
  */
 const W = 1180

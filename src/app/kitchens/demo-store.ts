@@ -1,7 +1,7 @@
 import type { ChefStore, ChefStoreDetail, StoreDish } from '@/features'
 import type { StoreFrontCategory } from '@/shared/components/sections/StoreFront/StoreFront'
 import type { WeeklySchedule } from '@/shared/components/sections/StoreFront/schedule'
-// Sample photos only (no people). Swap Ananya's profile photo in when the real one arrives.
+// Sample photos only (no people). Swap the real chef's profile photo in when the real one arrives.
 import cover from '@/assets/images/home-v2/hero-thali.jpg'
 import thali from '@/assets/images/home-v2/hero-thali.jpg'
 import sabzi from '@/assets/images/home-v2/sabzi.jpg'
@@ -16,11 +16,11 @@ import achaar from '@/assets/images/demo-store/achaar.jpg'
 import salad from '@/assets/images/demo-store/salad.jpg'
 
 /**
- * "Ananya Kitchen" — an EXAMPLE store used as the live example from the
+ * "Kiran's Kitchen" — an EXAMPLE store used as the live example from the
  * "Your name on the door" section. Not a real kitchen: the page shows an
  * "Example store" label and is not indexed. Real kitchens use back-end data only.
  */
-export const DEMO_STORE_SLUG = 'ananyas-kitchen'
+export const DEMO_STORE_SLUG = 'kirans-kitchen'
 
 const dish = (dishName: string, price: number, description: string, img: { src: string }, available = true): StoreDish => ({
   dishName,
@@ -34,22 +34,22 @@ const dish = (dishName: string, price: number, description: string, img: { src: 
 })
 
 export const demoStoreDetail: ChefStoreDetail = {
-  storeGuid: 'demo-ananya-kitchen',
-  name: "Ananya's Kitchen",
+  storeGuid: 'demo-kirans-kitchen',
+  name: "Kiran's Kitchen",
   coverImageUrl: cover.src,
   logoUrl: '',
   description:
     'Home-cooked North Indian meals made fresh to order in my own kitchen — the dal, sabzi and rotis my family grew up on.',
   overallRating: 0,
   storeAddress: 'Mohali',
-  storeOwnerName: 'Ananya',
+  storeOwnerName: 'Kiran',
   cuisineLabel: 'Home-style North Indian • Pure Veg',
   reviews: [],
   menuCategories: [
     {
       categoryName: 'Thalis',
       dishes: [
-        dish("Ananya's Home Thali", 199, 'Dal, seasonal sabzi, 4 rotis, rice, achaar and salad.', thali),
+        dish("Kiran's Home Thali", 199, 'Dal, seasonal sabzi, 4 rotis, rice, achaar and salad.', thali),
         dish('Dal Sabzi Meal Box', 169, 'Dal tadka with mixed-veg sabzi, packed fresh for delivery.', mealBox),
         dish('Chole Chawal Thali', 179, 'Punjabi-style chole with steamed rice, salad and achaar.', choleRice),
       ],
@@ -84,7 +84,7 @@ export const demoStoreCard: ChefStore = {
   coverImageUrl: cover.src,
   categories: ['North Indian', 'Thalis', 'Pure veg'],
   overallRating: 0,
-  storeOwnerName: 'Ananya',
+  storeOwnerName: 'Kiran',
 }
 
 /** The same menu in the store components' shape — used by the Home previews so they match the page. */

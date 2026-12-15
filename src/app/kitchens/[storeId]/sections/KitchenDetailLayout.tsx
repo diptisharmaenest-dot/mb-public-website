@@ -3,7 +3,6 @@
 import type { ChefStoreDetail } from '@/features'
 import StoreFront, { type StoreFrontCategory } from '@/shared/components/sections/StoreFront/StoreFront'
 import StoreClassicPage from '@/shared/components/sections/StoreFront/StoreClassicPage'
-import VariantSwitch from './VariantSwitch'
 import { demoStoreSchedule } from '../../demo-store'
 
 /** "…, Sahibzada Ajit Singh Nagar" → "Mohali"; otherwise the last part of the address. */
@@ -88,7 +87,7 @@ export default function KitchenDetailLayout({
             cookName={cookName}
           />
         )}
-        <VariantSwitch design={design} variant={variant} />
+        {/* Layout switcher (Home / Home v2) removed in this version — Home v2 is hidden. */}
       </div>
     </section>
   )
