@@ -15,7 +15,6 @@ const navLinks = [
   { label: "Home", path: ROUTES.home },
   // Hidden from nav (pages still reachable by URL) — uncomment to show again.
   // { label: "Home v3", path: ROUTES.homev3 },
-  { label: "For home chefs", path: ROUTES.partners },
   { label: "About", path: ROUTES.about },
   // { label: "Kitchens", path: ROUTES.kitchens },
   // { label: "For Partners", path: ROUTES.partners },

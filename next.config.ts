@@ -17,7 +17,11 @@ const nextConfig: NextConfig = {
   },
   // Kitchen-leads version: the old home-page drafts are not part of this version.
   async redirects() {
-    return ['/home', '/homeV2', '/homeV3'].map((source) => ({ source, destination: '/', permanent: false }))
+    return [
+      ...['/home', '/homeV2', '/homeV3'].map((source) => ({ source, destination: '/', permanent: false })),
+      // 'For home chefs' page is not used in this version — cooks go straight to the application.
+      { source: '/partners', destination: '/join?from=partners-redirect', permanent: false },
+    ]
   },
 }
 

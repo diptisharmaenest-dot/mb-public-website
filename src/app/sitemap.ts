@@ -7,7 +7,6 @@ const STATIC_PATHS: { path: string; changeFrequency: MetadataRoute.Sitemap[numbe
   { path: ROUTES.home, changeFrequency: 'weekly', priority: 1 },
   { path: ROUTES.about, changeFrequency: 'monthly', priority: 0.8 },
   { path: ROUTES.kitchens, changeFrequency: 'daily', priority: 0.9 },
-  { path: ROUTES.partners, changeFrequency: 'monthly', priority: 0.85 },
   { path: ROUTES.join, changeFrequency: 'monthly', priority: 0.75 },
   { path: ROUTES.faq, changeFrequency: 'monthly', priority: 0.7 },
   { path: ROUTES.contact, changeFrequency: 'monthly', priority: 0.65 },
