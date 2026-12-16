@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import OpenKitchenButton from '@/shared/components/ui/OpenKitchenButton'
 import { motion } from 'framer-motion'
@@ -24,7 +25,37 @@ const PROOF = [
   { icon: FiMapPin, label: 'Now serving Mohali' },
 ]
 
-/** Light, centred hero: one clear promise, two paths (order / cook), one line of proof. */
+/**
+ * Full-width background video (public/videos/hero-food.mp4, original file, unchanged)
+ * under a dark overlay so the white text stays readable. The poster is the video's
+ * first frame: it shows while loading, and stays still for reduced-motion visitors.
+ */
+function HeroVideo() {
+  const ref = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) ref.current?.pause()
+  }, [])
+  return (
+    <>
+      <video
+        ref={ref}
+        className="absolute inset-0 h-full w-full object-cover"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        poster="/videos/hero-food-poster.jpg"
+        aria-hidden
+      >
+        <source src="/videos/hero-food.mp4" type="video/mp4" />
+      </video>
+      <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/50 to-black/70" aria-hidden />
+    </>
+  )
+}
+
+/** Centred hero on a food video: one clear promise, two paths (order / cook), one line of proof. */
 const Hero = () => {
   return (
     <Section
@@ -32,24 +63,15 @@ const Hero = () => {
       aria-labelledby="hero-heading"
       flushTop
       flushBottom
-      className="relative overflow-hidden bg-[#FBF7F1]"
+      className="relative overflow-hidden bg-ink"
       innerClassName="relative z-10 flex min-h-[80svh] flex-col items-center justify-center pb-20 pt-32 md:pt-36"
-      decorations={
-        <>
-          <div
-            className="absolute inset-0 bg-[radial-gradient(rgba(42,31,24,0.09)_1px,transparent_1.2px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)]"
-            aria-hidden
-          />
-          <div className="absolute -left-24 top-24 h-80 w-80 rounded-full bg-customer/10 blur-3xl" aria-hidden />
-          <div className="absolute -right-24 bottom-10 h-96 w-96 rounded-full bg-verified/15 blur-3xl" aria-hidden />
-        </>
-      }
+      decorations={<HeroVideo />}
       {...VERIFIED_TRUST_SECTION_PROPS}
     >
       <div className="flex w-full max-w-[860px] flex-col items-center text-center">
         <motion.div
           {...rise(0)}
-          className="mb-6 inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full bg-white/70 px-4 py-1.5 ring-1 ring-ink/5 backdrop-blur-sm"
+          className="mb-6 inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full bg-white/90 px-4 py-1.5 ring-1 ring-ink/5 backdrop-blur-sm"
         >
           <span className="text-[15px] font-normal leading-none text-ink-soft" lang="hi">
             घर का खाना
@@ -68,14 +90,14 @@ const Hero = () => {
         <motion.h1
           {...rise(1)}
           id="hero-heading"
-          className="text-balance text-[2.35rem] font-semibold leading-[1.08] tracking-[-1.5px] text-ink sm:text-[3.25rem] lg:text-[64px]"
+          className="text-balance text-[2.35rem] font-semibold leading-[1.08] tracking-[-1.5px] text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.35)] sm:text-[3.25rem] lg:text-[64px]"
         >
-          Real home cooking, <span className="text-partner">from a kitchen near you.</span>
+          Real home cooking, <span className="text-yellow">from a kitchen near you.</span>
         </motion.h1>
 
         <motion.p
           {...rise(2)}
-          className="mt-6 max-w-[580px] text-[16px] leading-[1.5] text-ink/75 sm:text-[18px]"
+          className="mt-6 max-w-[580px] text-[16px] leading-[1.5] text-white/85 sm:text-[18px]"
         >
           Every meal comes from a named home chef whose kitchen our team has visited and checked. Cooked
           fresh to order, delivered warm in biodegradable packaging.
@@ -95,17 +117,17 @@ const Hero = () => {
             <OpenKitchenButton
               source="home-hero-kitchen"
               variant="none"
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-verified bg-white/80 px-7 py-[14px] text-[17px] font-semibold text-ink transition hover:-translate-y-0.5 hover:bg-verified-pill sm:min-w-[220px]"
+              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-verified bg-white px-7 py-[14px] text-[17px] font-semibold text-ink transition hover:-translate-y-0.5 hover:bg-verified-pill sm:min-w-[220px]"
             >
               <LuChefHat className="h-5 w-5 text-verified-dark" aria-hidden />
               Open your kitchen
             </OpenKitchenButton>
           </div>
 
-          <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[14px] font-medium text-ink/70">
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[14px] font-medium text-white/85">
             {PROOF.map(({ icon: Icon, label }) => (
               <li key={label} className="inline-flex items-center gap-1.5">
-                <Icon className="h-4 w-4 text-verified-dark" aria-hidden />
+                <Icon className="h-4 w-4 text-yellow" aria-hidden />
                 {label}
               </li>
             ))}
