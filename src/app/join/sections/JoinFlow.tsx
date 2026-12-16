@@ -7,7 +7,7 @@ import clsx from 'clsx'
 import { FaApple, FaGooglePlay } from 'react-icons/fa'
 import { FiArrowRight, FiCheck, FiClock, FiLock, FiPhoneCall } from 'react-icons/fi'
 import { Button, RADIUS_PANEL, Section } from '@/components'
-import { appQr as sampleQr } from '@/assets/images'
+import { appQr as sampleQr, mLogo } from '@/assets/images'
 import { newLeadId, submitKitchenLead } from '@/features/kitchenLeads'
 import { KITCHEN_APP } from '@/shared/data/app-download'
 import { ROUTES } from '@/shared/seo'
@@ -74,10 +74,10 @@ function normaliseMobile(raw: string): string | null {
 }
 
 const NEXT_STEPS = [
-  { title: 'We call you', body: 'Within 24 hours of your application.' },
-  { title: 'Hygiene check & kitchen verification', body: 'In person, at your home kitchen.' },
-  { title: 'Chef tasting & approval', body: 'With your Community Manager.' },
-  { title: 'Your kitchen opens', body: 'Live on the Mother Bhojan app.' },
+  { title: 'We call you', body: 'A member of our team calls you within 24 hours of your application.' },
+  { title: 'Hygiene check & kitchen verification', body: 'We visit your home and check your kitchen against our hygiene standards.' },
+  { title: 'Chef tasting & approval', body: 'A Mother Bhojan chef tastes your food and approves your menu, together with your Community Manager.' },
+  { title: 'Your kitchen opens', body: 'Your kitchen goes live on the Mother Bhojan app and starts receiving orders.' },
 ]
 
 function WhatHappensNext() {
@@ -97,7 +97,7 @@ function WhatHappensNext() {
             </span>
             <span>
               <span className="block text-[15px] font-bold leading-snug text-ink">{s.title}</span>
-              <span className="mt-0.5 block text-[13.5px] text-ink/60">{s.body}</span>
+              <span className="mt-0.5 block text-[13.5px] leading-relaxed text-ink/60">{s.body}</span>
             </span>
           </li>
         ))}
@@ -105,18 +105,20 @@ function WhatHappensNext() {
       <div className="mt-7 flex items-start gap-3 rounded-2xl bg-white p-4 ring-1 ring-ink/5">
         <FiClock className="mt-0.5 h-5 w-5 shrink-0 text-partner" aria-hidden />
         <p className="text-[13.5px] leading-relaxed text-ink/70">
-          <strong className="font-semibold text-ink">Reply within 24 hours.</strong> A real person from our team will
-          call you on the number you give.
+          <strong className="font-semibold text-ink">We call within 24 hours</strong> on the mobile number you provide.
         </p>
       </div>
     </aside>
   )
 }
 
-function ThankYou({ name, leadId }: { name: string; leadId: string }) {
+/** Shows "98765 43210" for a 10-digit mobile number. */
+const formatMobile = (m: string) => (m.length === 10 ? `${m.slice(0, 5)} ${m.slice(5)}` : m)
+
+function ThankYou({ name, mobile, leadId }: { name: string; mobile: string; leadId: string }) {
   const first = name.split(' ')[0]
   return (
-    <div className="flex flex-col items-center px-2 py-10 text-center sm:py-14" role="status">
+    <div className="flex flex-col items-center px-2 py-8 text-center sm:py-10" role="status">
       <span className="flex h-16 w-16 items-center justify-center rounded-full bg-verified text-white shadow-[0_14px_30px_-12px_rgba(90,120,50,0.7)]">
         <FiCheck className="h-8 w-8" strokeWidth={3} aria-hidden />
       </span>
@@ -124,12 +126,19 @@ function ThankYou({ name, leadId }: { name: string; leadId: string }) {
       <h2 className="mt-2 text-[26px] font-bold leading-tight tracking-tight text-ink sm:text-[30px]">
         Thank you{first ? `, ${first}` : ''}!
       </h2>
-      <p className="mt-3 max-w-[440px] text-[16px] leading-relaxed text-ink/70">
-        The Mother Bhojan team will connect with you in the <strong className="text-ink">next 24 hours</strong>.
+      <p className="mt-3 max-w-[460px] text-[16px] leading-relaxed text-ink/70">
+        The Mother Bhojan team will call you within the <strong className="text-ink">next 24 hours</strong>
+        {mobile ? (
+          <>
+            {' '}
+            on <strong className="whitespace-nowrap text-ink">{formatMobile(mobile)}</strong>
+          </>
+        ) : null}
+        .
       </p>
       <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#FBF3E8] px-4 py-2 text-[13px] text-ink/70">
         <FiPhoneCall className="h-4 w-4 text-partner" aria-hidden />
-        Keep your phone nearby · Reference <span className="font-semibold text-ink">{leadId}</span>
+        Application reference <span className="font-semibold text-ink">{leadId}</span>
       </p>
 
       <KitchenAppDownload />
@@ -141,70 +150,108 @@ function ThankYou({ name, leadId }: { name: string; leadId: string }) {
   )
 }
 
+/** What the kitchen app does — taken from what the site already promises home chefs. */
+const KITCHEN_APP_BENEFITS = [
+  'Your own store: your name, your menu, your prices',
+  'Receive and manage orders from families near you',
+  'Sign in with the mobile number you applied with',
+] as const
+
 /**
- * Kitchen-owner app QR. Until `KITCHEN_APP.qr` is set it shows a blurred sample
- * marked "Coming soon", so nobody scans their way into the wrong app.
+ * Kitchen-owner app banner, styled like the customer app download popup
+ * (AppDownloadContent): white, green eyebrow + yellow "Coming soon" pill,
+ * benefit ticks, dark store badges and a QR card with the M logo.
+ * Until `KITCHEN_APP.qr` is set the QR is a blurred sample, so nobody scans
+ * their way into the wrong app.
  */
 function KitchenAppDownload() {
   const live = Boolean(KITCHEN_APP.qr)
   return (
-    <div className="mt-9 w-full border-t border-[#EDE4D6] pt-8 text-left">
-      <div className="flex flex-col items-center gap-6 rounded-[20px] bg-[#FBF3E8] p-5 sm:flex-row sm:items-center sm:p-6">
-        <div className="relative h-[148px] w-[148px] shrink-0 overflow-hidden rounded-2xl bg-white p-3 shadow-[0_12px_28px_-18px_rgba(42,31,24,0.5)] ring-1 ring-ink/5">
-          <Image
-            src={KITCHEN_APP.qr ?? sampleQr}
-            alt={live ? 'QR code to download the Mother Bhojan kitchen app' : ''}
-            fill
-            unoptimized
-            className={clsx('object-contain p-3', !live && 'opacity-40 blur-[3px]')}
-          />
-          {!live ? (
-            <span className="absolute inset-0 flex items-center justify-center">
-              <span className="rounded-full bg-ink px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white">
+    <div className="mt-9 w-full border-t border-border-subtle pt-8 text-left">
+      <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center md:gap-10">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[12px] font-bold uppercase tracking-[0.18em] text-verified-text">Mother Bhojan kitchen app</span>
+            {!live ? (
+              <span className="rounded-full bg-yellow/25 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-ink">
                 Coming soon
               </span>
-            </span>
-          ) : null}
-        </div>
-        <div className="min-w-0 text-center sm:text-left">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-verified-text">While you wait</p>
-          <h3 className="mt-1 text-[19px] font-bold leading-snug tracking-tight text-ink">
-            Get the Mother Bhojan kitchen app
+            ) : null}
+          </div>
+
+          <h3 className="mt-3 text-[24px] font-extrabold leading-[1.15] tracking-tight text-ink sm:text-[26px]">
+            Your kitchen, <span className="text-partner">in your pocket.</span>
           </h3>
-          <p className="mt-1.5 text-[14px] leading-relaxed text-ink/65">
-            {live
-              ? 'Scan the code with your phone camera to download the app and start exploring — your store, menu and orders, all in one place.'
-              : 'The kitchen app is coming soon. Once it’s ready, scan this code with your phone camera to download it and start exploring.'}
-          </p>
-          <div className="mt-4 flex flex-wrap justify-center gap-2.5 sm:justify-start">
+
+          <ul className="mt-4 space-y-2.5">
+            {KITCHEN_APP_BENEFITS.map((b) => (
+              <li key={b} className="flex items-start gap-2.5 text-[14.5px] leading-snug text-ink/80">
+                <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-verified-pill text-verified-text">
+                  <FiCheck className="h-3 w-3" strokeWidth={3} aria-hidden />
+                </span>
+                {b}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-5 flex flex-wrap gap-3">
             <StoreBadge store="android" url={KITCHEN_APP.playStoreUrl} />
             <StoreBadge store="ios" url={KITCHEN_APP.appStoreUrl} />
           </div>
+        </div>
+
+        <div className="flex flex-col items-center">
+          <div className="relative overflow-hidden rounded-[22px] border border-border-card bg-white p-4 shadow-[0_18px_40px_-18px_rgba(42,31,24,0.35)]">
+            <Image
+              src={KITCHEN_APP.qr ?? sampleQr}
+              alt={live ? 'QR code to download the Mother Bhojan kitchen app' : ''}
+              width={160}
+              height={160}
+              unoptimized
+              className={clsx('h-40 w-40', !live && 'opacity-35 blur-[3px]')}
+            />
+            <span className="absolute left-1/2 top-1/2 inline-flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[12px] bg-white p-1.5 shadow-sm">
+              <Image src={mLogo} alt="" width={36} height={36} className="h-9 w-9" />
+            </span>
+          </div>
+          <p className="mt-4 text-center text-[14px] font-bold text-ink">Scan with your phone camera</p>
+          <p className="mt-1 max-w-[200px] text-center text-[12.5px] leading-snug text-ink/55">
+            {live ? 'Opens the right store for your phone' : 'Available when the kitchen app launches'}
+          </p>
         </div>
       </div>
     </div>
   )
 }
 
+/** Same badge style as the customer app popup. */
 function StoreBadge({ store, url }: { store: 'android' | 'ios'; url: string }) {
   const Icon = store === 'android' ? FaGooglePlay : FaApple
   const name = store === 'android' ? 'Google Play' : 'App Store'
   const inner = (
     <>
-      <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden />
+      <Icon className="h-5 w-5 shrink-0" aria-hidden />
       <span className="flex flex-col items-start leading-none">
-        <span className="text-[9.5px] font-medium tracking-wide text-white/70">{url ? 'Get it on' : 'Coming soon on'}</span>
-        <span className="mt-0.5 text-[14px] font-bold tracking-tight">{name}</span>
+        <span className="text-[10px] font-medium tracking-wide text-white/75">
+          {url ? (store === 'android' ? 'Get it on' : 'Download on the') : 'Coming soon on'}
+        </span>
+        <span className="mt-0.5 text-[15px] font-bold tracking-tight">{name}</span>
       </span>
     </>
   )
-  const base = 'inline-flex min-h-[44px] items-center gap-2 rounded-[11px] bg-ink px-3.5 py-1.5 !text-white'
+  const base =
+    'relative inline-flex min-h-[52px] items-center gap-2.5 rounded-[12px] border border-white/10 bg-ink px-4 py-2.5 !text-white'
   return url ? (
-    <a href={url} target="_blank" rel="noopener noreferrer" className={clsx(base, 'transition hover:brightness-110')}>
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={clsx(base, 'shadow-[0_6px_16px_-6px_rgba(42,31,24,0.6)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110')}
+    >
       {inner}
     </a>
   ) : (
-    <span className={clsx(base, 'cursor-default opacity-60')} aria-disabled>
+    <span className={clsx(base, 'cursor-default opacity-55')} aria-disabled>
       {inner}
     </span>
   )
@@ -216,6 +263,7 @@ const JoinFlow = () => {
   const [mobileError, setMobileError] = useState<string | null>(null)
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
   const [name, setName] = useState('')
+  const [mobile, setMobile] = useState('')
   const cardRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -251,6 +299,7 @@ const JoinFlow = () => {
         consent: 'yes',
       })
       setName(get('full_name'))
+      setMobile(mobile)
       setStatus('done')
       cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     } catch (err) {
@@ -272,14 +321,14 @@ const JoinFlow = () => {
             )}
           >
             {status === 'done' ? (
-              <ThankYou name={name} leadId={leadId} />
+              <ThankYou name={name} mobile={mobile} leadId={leadId} />
             ) : (
               <form onSubmit={onSubmit} className="flex flex-col gap-7">
                 <FormGroup number={1} title="About you">
                   <Field label="Full name">
                     <TextInput name="full_name" placeholder="e.g. Sunita Sharma" autoComplete="name" required />
                   </Field>
-                  <Field label="Mobile number" hint="for our call" error={mobileError}>
+                  <Field label="Mobile number" hint="we will call you on this number" error={mobileError}>
                     <TextInput
                       name="mobile"
                       type="tel"
@@ -311,7 +360,7 @@ const JoinFlow = () => {
                   <Field label="Speciality cuisine">
                     <TextInput name="cuisine" placeholder="e.g. North Indian vegetarian" required />
                   </Field>
-                  <Field label="Meals you can make at a time">
+                  <Field label="Meals you can prepare at one time">
                     <TextInput name="orders_capacity" placeholder="e.g. 10–15" required />
                   </Field>
                   <div className="sm:col-span-2">
@@ -320,8 +369,8 @@ const JoinFlow = () => {
                     </Field>
                   </div>
                   <div className="sm:col-span-2">
-                    <Field label="Anything you'd like us to know" hint="optional">
-                      <textarea name="why_join" rows={3} placeholder="In your own words…" className={inputClass} />
+                    <Field label="Additional information" hint="optional">
+                      <textarea name="why_join" rows={3} placeholder="e.g. your cooking experience, the days and times you can cook" className={inputClass} />
                     </Field>
                   </div>
                 </FormGroup>
@@ -329,7 +378,7 @@ const JoinFlow = () => {
                 <div className="flex flex-col gap-4 border-t border-[#EDE4D6] pt-7 sm:flex-row sm:items-center sm:justify-between">
                   <p className="flex items-center gap-2 text-[13px] text-ink/55">
                     <FiLock className="h-4 w-4 shrink-0" aria-hidden />
-                    Your details are only used to contact you about your kitchen.
+                    We use your details only to contact you about this application.
                   </p>
                   <Button
                     type="submit"
@@ -345,7 +394,7 @@ const JoinFlow = () => {
 
                 {status === 'error' ? (
                   <p role="alert" className="rounded-xl bg-customer/10 px-4 py-3 text-[13.5px] font-semibold text-customer">
-                    Sorry, your application didn&apos;t go through. Please check your connection and try again.
+                    Your application could not be sent. Please check your internet connection and try again.
                   </p>
                 ) : null}
               </form>

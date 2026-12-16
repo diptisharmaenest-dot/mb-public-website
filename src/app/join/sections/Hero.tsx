@@ -10,12 +10,12 @@ const JoinHero = () => {
         <SectionHeader
           as="h1"
           align="center"
-          eyebrow="Kitchen Partner application"
+          eyebrow="Home chef application"
           gradient="ink"
           animated={false}
           marginBottom="mb-0"
           className={DISPLAY_HEADER_CLASS_PARTNERS_HERO}
-          description="Fill in a few details. Our team will connect with you within 24 hours."
+          description="Complete the short application below. Our team will call you within 24 hours to arrange your kitchen verification."
           lines={[compactAccentLine({ text: "Let's get your kitchen", accent: 'verified.' })]}
         />
       </div>

@@ -56,24 +56,24 @@ export const KITCHEN_JOURNEY: HowItWorksJourney = {
   title: 'Open your kitchen',
   steps: [
     {
-      title: 'We contact you',
-      body: 'Our team calls you to learn about you, your cooking and your kitchen.',
+      title: 'We call you',
+      body: 'A member of our team calls you within 24 hours to learn about your cooking and your kitchen.',
       chip: 'Call done',
     },
     {
       title: 'Hygiene check & kitchen verification',
-      body: 'We check your kitchen against our hygiene standards and verify it in person.',
+      body: 'We visit your home and check your kitchen against our hygiene standards.',
       chip: 'Kitchen verified',
     },
     {
       title: 'Chef tasting & approval',
-      body: 'A Mother Bhojan chef visits, tastes your food and approves your menu — together with your Community Manager.',
+      body: 'A Mother Bhojan chef tastes your food and approves your menu — together with your Community Manager.',
       highlight: 'together with your Community Manager',
       chip: 'Menu approved',
     },
     {
       title: 'Your kitchen opens',
-      body: 'Your kitchen goes live on the Mother Bhojan app and families can start ordering.',
+      body: 'Your kitchen goes live on the Mother Bhojan app and starts receiving orders.',
       chip: 'Kitchen live',
     },
   ],
