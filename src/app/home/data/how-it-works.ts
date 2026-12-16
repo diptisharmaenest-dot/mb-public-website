@@ -56,7 +56,7 @@ export const KITCHEN_JOURNEY: HowItWorksJourney = {
   title: 'Open your kitchen',
   steps: [
     {
-      title: 'Your Community Manager calls you',
+      title: 'Community Manager calls you',
       body: 'Within 24 hours of your application, to learn about your cooking and your kitchen.',
       chip: 'Call done',
     },
@@ -67,8 +67,8 @@ export const KITCHEN_JOURNEY: HowItWorksJourney = {
     },
     {
       title: 'Chef tasting & approval',
-      body: 'A Mother Bhojan chef tastes your food and approves your menu — together with your Community Manager.',
-      highlight: 'together with your Community Manager',
+      body: 'A Mother Bhojan chef tastes your food and approves your menu — together with the Community Manager.',
+      highlight: 'together with the Community Manager',
       chip: 'Menu approved',
     },
     {
