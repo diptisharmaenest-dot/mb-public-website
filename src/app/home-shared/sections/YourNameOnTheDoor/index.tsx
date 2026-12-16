@@ -1,13 +1,7 @@
 'use client'
 
-import { useId, useState } from 'react'
-import { FiArrowRight } from 'react-icons/fi'
 import {
-  Button,
   compactAccentLine,
-  DownloadAppButton,
-  OpenKitchenButton,
-  RADIUS_BTN,
   RADIUS_CARD,
   RADIUS_PANEL,
   Section,
@@ -15,27 +9,23 @@ import {
 } from '@/components'
 import StorePreview from './StorePreview'
 import ClassicPreview from './ClassicPreview'
-import { useAppDownload } from '@/providers'
 
-const DEFAULT_KITCHEN_NAME = "Kiran's Kitchen"
+const SAMPLE_KITCHEN_NAME = "Kiran's Kitchen"
 
 /**
- * Shown only once a real kitchen is live (the page passes `exampleStoreHref`,
- * the first real kitchen's page). "See your store" opens that real store.
- * Without `exampleStoreHref` it opens the app download popup instead.
+ * "Your kitchen, your name on the door" — heading plus a sample store preview.
+ * (The kitchen-name box, "See your store" button and "Like it? Open your
+ * kitchen" link were removed.) `exampleStoreHref` is still accepted from
+ * callers but no longer used.
  */
 const YourNameOnTheDoor = ({
-  exampleStoreHref,
   design = 'classic',
 }: {
   exampleStoreHref?: string
   /** 'classic' = main Home (profile-left card); 'v2' = Home v2 (new store design). */
   design?: 'classic' | 'v2'
 }) => {
-  const inputId = useId()
-  const { openDownload } = useAppDownload()
-  const [kitchenName, setKitchenName] = useState(DEFAULT_KITCHEN_NAME)
-  const displayName = kitchenName.trim() || DEFAULT_KITCHEN_NAME
+  const displayName = SAMPLE_KITCHEN_NAME
 
   return (
     <Section
@@ -68,65 +58,6 @@ const YourNameOnTheDoor = ({
                 }),
               ]}
             />
-
-            <form
-              className="mt-8 sm:mt-9"
-              onSubmit={(event) => {
-                event.preventDefault()
-                if (exampleStoreHref) window.location.assign(exampleStoreHref)
-                else openDownload('your-name-on-the-door')
-              }}
-            >
-              <label htmlFor={inputId} className="sr-only">
-                Your kitchen name
-              </label>
-              <div className="flex items-center gap-2 rounded-xl bg-white p-1.5 pl-4 sm:pl-5 shadow-[0_12px_32px_-16px_rgba(0,0,0,0.45)]">
-                <input
-                  id={inputId}
-                  type="text"
-                  value={kitchenName}
-                  onChange={(event) => setKitchenName(event.target.value)}
-                  placeholder={DEFAULT_KITCHEN_NAME}
-                  autoComplete="organization"
-                  className="min-w-0 flex-1 border-0 bg-transparent py-2.5 font-jakarta text-[15px] font-semibold text-ink outline-none placeholder:text-ink/35 sm:text-base"
-                />
-                {exampleStoreHref ? (
-                  <Button
-                    href={exampleStoreHref}
-                    variant="customer"
-                    size="sm"
-                    className={`shrink-0 !min-h-11 whitespace-nowrap px-3 sm:px-4 ${RADIUS_BTN}`}
-                  >
-                    See<span className="hidden min-[420px]:inline">&nbsp;your</span>&nbsp;store
-                    <FiArrowRight className="h-4 w-4" aria-hidden />
-                  </Button>
-                ) : (
-                  <DownloadAppButton
-                    source="your-name-on-the-door"
-                    openLabel="Open the app"
-                    variant="customer"
-                    size="sm"
-                    className={`shrink-0 !min-h-11 whitespace-nowrap px-3 sm:px-4 ${RADIUS_BTN}`}
-                  >
-                    See<span className="hidden min-[420px]:inline">&nbsp;your</span>&nbsp;store
-                    <FiArrowRight className="h-4 w-4" aria-hidden />
-                  </DownloadAppButton>
-                )}
-              </div>
-            </form>
-
-            <p className="mt-3.5 font-jakarta text-[12px] font-medium leading-snug text-yellow sm:text-[13px]">
-              Type your kitchen&apos;s name — the sample store updates as you
-              type.
-            </p>
-            <OpenKitchenButton
-              source="home-sample-kitchen"
-              variant="none"
-              className="mt-6 inline-flex items-center gap-1.5 font-jakarta text-[14px] font-bold !text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
-            >
-              Like it? Open your kitchen
-              <FiArrowRight className="h-4 w-4" aria-hidden />
-            </OpenKitchenButton>
           </div>
 
           <div className="relative mx-auto w-full max-w-[520px] lg:mx-0 lg:ml-auto lg:max-w-[560px]">
