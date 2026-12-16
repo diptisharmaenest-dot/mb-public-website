@@ -74,7 +74,7 @@ function normaliseMobile(raw: string): string | null {
 }
 
 const NEXT_STEPS = [
-  { title: 'We call you', body: 'A member of our team calls you within 24 hours of your application.' },
+  { title: 'Your Community Manager calls you', body: 'Within 24 hours of your application, to learn about your cooking and your kitchen.' },
   { title: 'Hygiene check & kitchen verification', body: 'We visit your home and check your kitchen against our hygiene standards.' },
   { title: 'Chef tasting & approval', body: 'A Mother Bhojan chef tastes your food and approves your menu, together with your Community Manager.' },
   { title: 'Your kitchen opens', body: 'Your kitchen goes live on the Mother Bhojan app and starts receiving orders.' },
@@ -105,7 +105,7 @@ function WhatHappensNext() {
       <div className="mt-7 flex items-start gap-3 rounded-2xl bg-white p-4 ring-1 ring-ink/5">
         <FiClock className="mt-0.5 h-5 w-5 shrink-0 text-partner" aria-hidden />
         <p className="text-[13.5px] leading-relaxed text-ink/70">
-          <strong className="font-semibold text-ink">We call within 24 hours</strong> on the mobile number you provide.
+          <strong className="font-semibold text-ink">Your Community Manager calls within 24 hours</strong> on the mobile number you provide.
         </p>
       </div>
     </aside>
@@ -127,7 +127,7 @@ function ThankYou({ name, mobile, leadId }: { name: string; mobile: string; lead
         Thank you{first ? `, ${first}` : ''}!
       </h2>
       <p className="mt-3 max-w-[460px] text-[16px] leading-relaxed text-ink/70">
-        The Mother Bhojan team will call you within the <strong className="text-ink">next 24 hours</strong>
+        Your Mother Bhojan Community Manager will call you within the <strong className="text-ink">next 24 hours</strong>
         {mobile ? (
           <>
             {' '}
@@ -328,7 +328,7 @@ const JoinFlow = () => {
                   <Field label="Full name">
                     <TextInput name="full_name" placeholder="e.g. Sunita Sharma" autoComplete="name" required />
                   </Field>
-                  <Field label="Mobile number" hint="we will call you on this number" error={mobileError}>
+                  <Field label="Mobile number" error={mobileError}>
                     <TextInput
                       name="mobile"
                       type="tel"

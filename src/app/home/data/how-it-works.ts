@@ -56,8 +56,8 @@ export const KITCHEN_JOURNEY: HowItWorksJourney = {
   title: 'Open your kitchen',
   steps: [
     {
-      title: 'We call you',
-      body: 'A member of our team calls you within 24 hours to learn about your cooking and your kitchen.',
+      title: 'Your Community Manager calls you',
+      body: 'Within 24 hours of your application, to learn about your cooking and your kitchen.',
       chip: 'Call done',
     },
     {
