@@ -1,7 +1,11 @@
 'use client'
 
+import Link from 'next/link'
+import { FiArrowUpRight } from 'react-icons/fi'
+import { LuChefHat } from 'react-icons/lu'
 import {
   compactAccentLine,
+  OpenKitchenButton,
   RADIUS_CARD,
   RADIUS_PANEL,
   Section,
@@ -13,12 +17,11 @@ import ClassicPreview from './ClassicPreview'
 const SAMPLE_KITCHEN_NAME = "Kiran's Kitchen"
 
 /**
- * "Your kitchen, your name on the door" — heading plus a sample store preview.
- * (The kitchen-name box, "See your store" button and "Like it? Open your
- * kitchen" link were removed.) `exampleStoreHref` is still accepted from
- * callers but no longer used.
+ * "Your kitchen, your name on the door" — heading, two actions (view the sample
+ * kitchen's full store page, or apply) and a sample store preview.
  */
 const YourNameOnTheDoor = ({
+  exampleStoreHref,
   design = 'classic',
 }: {
   exampleStoreHref?: string
@@ -58,6 +61,32 @@ const YourNameOnTheDoor = ({
                 }),
               ]}
             />
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              {exampleStoreHref ? (
+                <Link
+                  href={exampleStoreHref}
+                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-[15px] font-semibold !text-ink shadow-[0_12px_28px_-14px_rgba(0,0,0,0.6)] transition hover:-translate-y-0.5 hover:bg-[#FBF3E8]"
+                >
+                  View sample kitchen
+                  <FiArrowUpRight
+                    className="h-4 w-4 text-partner transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    aria-hidden
+                  />
+                </Link>
+              ) : null}
+              <OpenKitchenButton
+                source="home-sample-kitchen"
+                variant="none"
+                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3.5 text-[15px] font-semibold !text-white transition hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/10"
+              >
+                <LuChefHat className="h-[18px] w-[18px] text-verified" aria-hidden />
+                Open your kitchen
+              </OpenKitchenButton>
+            </div>
+            <p className="mt-4 text-[13px] text-white/50">
+              See exactly how a home chef&apos;s store looks to families on Mother Bhojan.
+            </p>
           </div>
 
           <div className="relative mx-auto w-full max-w-[520px] lg:mx-0 lg:ml-auto lg:max-w-[560px]">

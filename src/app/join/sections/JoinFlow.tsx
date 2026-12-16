@@ -49,12 +49,76 @@ function TextInput(props: InputHTMLAttributes<HTMLInputElement>) {
   return <input className={inputClass} {...props} />
 }
 
+/** Mobile input with a fixed +91 prefix. */
+function MobileInput(props: InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <span className="flex overflow-hidden rounded-xl border border-ink/15 bg-white transition-colors focus-within:border-verified focus-within:ring-4 focus-within:ring-verified/15">
+      <span className="flex items-center border-r border-ink/10 bg-[#FBF7F1] px-3.5 text-[15px] font-semibold text-ink/60">+91</span>
+      <input
+        className="w-full min-w-0 bg-transparent px-4 py-3 text-[15px] text-ink placeholder:text-ink/35 focus:outline-none"
+        {...props}
+      />
+    </span>
+  )
+}
+
+type YesNo = 'yes' | 'no'
+
+/** Required Yes / No question as two large radio buttons. */
+function YesNoQuestion({
+  label,
+  value,
+  onChange,
+  error,
+}: {
+  label: string
+  value: YesNo | null
+  onChange: (v: YesNo) => void
+  error?: string | null
+}) {
+  return (
+    <div className="sm:col-span-2">
+      <div className="flex flex-col gap-3 rounded-2xl border border-[#EDE4D6] bg-[#FDFAF5] p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-5">
+        <span id="family-supportive-label" className="text-[14.5px] font-semibold leading-snug text-ink">
+          {label}
+        </span>
+        <span role="radiogroup" aria-labelledby="family-supportive-label" className="flex shrink-0 gap-2">
+          {(['yes', 'no'] as const).map((v) => {
+            const on = value === v
+            return (
+              <button
+                key={v}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                onClick={() => onChange(v)}
+                className={clsx(
+                  'inline-flex min-w-[92px] cursor-pointer items-center justify-center gap-1.5 rounded-full border px-5 py-2.5 text-[14.5px] font-semibold transition',
+                  on
+                    ? v === 'yes'
+                      ? 'border-verified bg-verified text-white shadow-[0_8px_18px_-10px_rgba(90,120,50,0.8)]'
+                      : 'border-ink bg-ink text-white'
+                    : 'border-ink/15 bg-white text-ink/70 hover:border-ink/30 hover:text-ink',
+                )}
+              >
+                {on ? <FiCheck className="h-4 w-4" strokeWidth={3} aria-hidden /> : null}
+                {v === 'yes' ? 'Yes' : 'No'}
+              </button>
+            )
+          })}
+        </span>
+      </div>
+      {error ? <p className="mt-2 text-[12.5px] font-semibold text-customer">{error}</p> : null}
+    </div>
+  )
+}
+
 function FormGroup({ number, title, children }: { number: number; title: string; children: ReactNode }) {
   return (
     <div
       role="group"
       aria-labelledby={`join-group-${number}`}
-      className="border-t border-[#EDE4D6] pt-7 first:border-t-0 first:pt-0"
+      className={number > 1 ? "border-t border-[#EDE4D6] pt-7" : undefined}
     >
       <h2 id={`join-group-${number}`} className="mb-5 flex items-center gap-3">
         <span className="flex h-7 w-7 items-center justify-center rounded-full bg-verified text-[13px] font-bold text-white">
@@ -261,6 +325,8 @@ const JoinFlow = () => {
   const [leadId, setLeadId] = useState('')
   const [source, setSource] = useState('direct')
   const [mobileError, setMobileError] = useState<string | null>(null)
+  const [family, setFamily] = useState<YesNo | null>(null)
+  const [familyError, setFamilyError] = useState<string | null>(null)
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
   const [name, setName] = useState('')
   const [mobile, setMobile] = useState('')
@@ -277,10 +343,9 @@ const JoinFlow = () => {
     const data = new FormData(event.currentTarget)
     const get = (key: string) => String(data.get(key) ?? '').trim()
     const mobile = normaliseMobile(get('mobile'))
-    if (!mobile) {
-      setMobileError('Please enter a 10-digit mobile number.')
-      return
-    }
+    if (!mobile) setMobileError('Please enter a 10-digit mobile number.')
+    if (!family) setFamilyError('Please select Yes or No.')
+    if (!mobile || !family) return
     setStatus('sending')
     try {
       await submitKitchenLead({
@@ -295,6 +360,7 @@ const JoinFlow = () => {
         cuisine: get('cuisine'),
         signature_dishes: get('signature_dishes'),
         orders_capacity: get('orders_capacity'),
+        family_supportive: family,
         why_join: get('why_join'),
         consent: 'yes',
       })
@@ -317,23 +383,30 @@ const JoinFlow = () => {
             ref={cardRef}
             className={clsx(
               RADIUS_PANEL,
-              'scroll-mt-28 border border-[#E6DDD0] bg-white p-6 shadow-[0_18px_40px_-28px_rgba(42,31,24,0.35)] sm:p-9',
+              'scroll-mt-28 overflow-hidden border border-[#E6DDD0] bg-white p-6 shadow-[0_18px_40px_-28px_rgba(42,31,24,0.35)] sm:p-9',
             )}
           >
             {status === 'done' ? (
               <ThankYou name={name} mobile={mobile} leadId={leadId} />
             ) : (
               <form onSubmit={onSubmit} className="flex flex-col gap-7">
+                <div className="-mx-6 -mt-6 mb-1 border-b border-[#EDE4D6] bg-[#FDFAF5] px-6 py-5 sm:-mx-9 sm:-mt-9 sm:px-9 sm:py-6">
+                  <h2 className="text-[20px] font-bold tracking-tight text-ink sm:text-[22px]">Home chef application</h2>
+                  <p className="mt-1 text-[13.5px] text-ink/60">
+                    Takes about 2 minutes. All fields are required unless marked optional.
+                  </p>
+                </div>
+
                 <FormGroup number={1} title="About you">
                   <Field label="Full name">
                     <TextInput name="full_name" placeholder="e.g. Sunita Sharma" autoComplete="name" required />
                   </Field>
                   <Field label="Mobile number" error={mobileError}>
-                    <TextInput
+                    <MobileInput
                       name="mobile"
                       type="tel"
                       inputMode="tel"
-                      autoComplete="tel"
+                      autoComplete="tel-national"
                       placeholder="98765 43210"
                       aria-invalid={!!mobileError}
                       onChange={() => mobileError && setMobileError(null)}
@@ -363,6 +436,15 @@ const JoinFlow = () => {
                   <Field label="Meals you can prepare at one time">
                     <TextInput name="orders_capacity" placeholder="e.g. 10–15" required />
                   </Field>
+                  <YesNoQuestion
+                    label="Is your family supportive of you running a home kitchen?"
+                    value={family}
+                    onChange={(v) => {
+                      setFamily(v)
+                      setFamilyError(null)
+                    }}
+                    error={familyError}
+                  />
                   <div className="sm:col-span-2">
                     <Field label="Your signature dishes">
                       <TextInput name="signature_dishes" placeholder="e.g. Dal makhani, rajma chawal, aloo paratha" required />
@@ -385,7 +467,7 @@ const JoinFlow = () => {
                     variant="partner"
                     size="md"
                     disabled={status === 'sending'}
-                    className="inline-flex shrink-0 items-center justify-center gap-2 px-7"
+                    className="inline-flex w-full shrink-0 items-center justify-center gap-2 px-8 sm:w-auto"
                   >
                     {status === 'sending' ? 'Sending…' : 'Submit application'}
                     <FiArrowRight className="h-4 w-4" aria-hidden />
