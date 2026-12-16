@@ -6,9 +6,10 @@
  * The form's fields are declared in `public/__forms.html`; Netlify reads that file at
  * deploy time. Keep the two lists in sync: a field missing from that file is dropped.
  *
- * A lead is sent twice:
+ * The /join page sends one lead (stage "completed") from a single form.
+ * (Older wizard sent two rows:
  * - stage "application" after Step 2, so cooks who stop before the end are still captured;
- * - stage "completed" after Step 4, with uploads and the interview slot.
+ * "completed" after Step 4.)
  * Both rows share `lead_id`, so the team can match them.
  */
 

@@ -4,7 +4,7 @@ import { JoinFlow } from './sections'
 export const metadata = createPageMetadata({
   title: 'Become a Kitchen Partner',
   description:
-    'Apply to become a Mother Bhojan Kitchen Partner — quick eligibility check, application form, uploads, and book your home interview.',
+    'Apply to open your home kitchen on Mother Bhojan. Fill in one short form and our team will connect with you within 24 hours.',
   path: ROUTES.join,
 })
 

@@ -15,7 +15,7 @@ const JoinHero = () => {
           animated={false}
           marginBottom="mb-0"
           className={DISPLAY_HEADER_CLASS_PARTNERS_HERO}
-          description="Four simple steps to start. We look at your cooking and your kitchen — never your age or background."
+          description="Fill in a few details. Our team will connect with you within 24 hours."
           lines={[compactAccentLine({ text: "Let's get your kitchen", accent: 'verified.' })]}
         />
       </div>
