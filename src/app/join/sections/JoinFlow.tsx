@@ -2,10 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent, InputHTMLAttributes, ReactNode } from 'react'
+import Image from 'next/image'
 import clsx from 'clsx'
+import { FaApple, FaGooglePlay } from 'react-icons/fa'
 import { FiArrowRight, FiCheck, FiClock, FiLock, FiPhoneCall } from 'react-icons/fi'
 import { Button, RADIUS_PANEL, Section } from '@/components'
+import { appQr as sampleQr } from '@/assets/images'
 import { newLeadId, submitKitchenLead } from '@/features/kitchenLeads'
+import { KITCHEN_APP } from '@/shared/data/app-download'
 import { ROUTES } from '@/shared/seo'
 import JoinHero from './Hero'
 
@@ -127,10 +131,82 @@ function ThankYou({ name, leadId }: { name: string; leadId: string }) {
         <FiPhoneCall className="h-4 w-4 text-partner" aria-hidden />
         Keep your phone nearby · Reference <span className="font-semibold text-ink">{leadId}</span>
       </p>
+
+      <KitchenAppDownload />
+
       <Button href={ROUTES.home} variant="partnerOutline" size="md" className="mt-8">
         Back to home
       </Button>
     </div>
+  )
+}
+
+/**
+ * Kitchen-owner app QR. Until `KITCHEN_APP.qr` is set it shows a blurred sample
+ * marked "Coming soon", so nobody scans their way into the wrong app.
+ */
+function KitchenAppDownload() {
+  const live = Boolean(KITCHEN_APP.qr)
+  return (
+    <div className="mt-9 w-full border-t border-[#EDE4D6] pt-8 text-left">
+      <div className="flex flex-col items-center gap-6 rounded-[20px] bg-[#FBF3E8] p-5 sm:flex-row sm:items-center sm:p-6">
+        <div className="relative h-[148px] w-[148px] shrink-0 overflow-hidden rounded-2xl bg-white p-3 shadow-[0_12px_28px_-18px_rgba(42,31,24,0.5)] ring-1 ring-ink/5">
+          <Image
+            src={KITCHEN_APP.qr ?? sampleQr}
+            alt={live ? 'QR code to download the Mother Bhojan kitchen app' : ''}
+            fill
+            unoptimized
+            className={clsx('object-contain p-3', !live && 'opacity-40 blur-[3px]')}
+          />
+          {!live ? (
+            <span className="absolute inset-0 flex items-center justify-center">
+              <span className="rounded-full bg-ink px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white">
+                Coming soon
+              </span>
+            </span>
+          ) : null}
+        </div>
+        <div className="min-w-0 text-center sm:text-left">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-verified-text">While you wait</p>
+          <h3 className="mt-1 text-[19px] font-bold leading-snug tracking-tight text-ink">
+            Get the Mother Bhojan kitchen app
+          </h3>
+          <p className="mt-1.5 text-[14px] leading-relaxed text-ink/65">
+            {live
+              ? 'Scan the code with your phone camera to download the app and start exploring — your store, menu and orders, all in one place.'
+              : 'The kitchen app is coming soon. Once it’s ready, scan this code with your phone camera to download it and start exploring.'}
+          </p>
+          <div className="mt-4 flex flex-wrap justify-center gap-2.5 sm:justify-start">
+            <StoreBadge store="android" url={KITCHEN_APP.playStoreUrl} />
+            <StoreBadge store="ios" url={KITCHEN_APP.appStoreUrl} />
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function StoreBadge({ store, url }: { store: 'android' | 'ios'; url: string }) {
+  const Icon = store === 'android' ? FaGooglePlay : FaApple
+  const name = store === 'android' ? 'Google Play' : 'App Store'
+  const inner = (
+    <>
+      <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden />
+      <span className="flex flex-col items-start leading-none">
+        <span className="text-[9.5px] font-medium tracking-wide text-white/70">{url ? 'Get it on' : 'Coming soon on'}</span>
+        <span className="mt-0.5 text-[14px] font-bold tracking-tight">{name}</span>
+      </span>
+    </>
+  )
+  const base = 'inline-flex min-h-[44px] items-center gap-2 rounded-[11px] bg-ink px-3.5 py-1.5 !text-white'
+  return url ? (
+    <a href={url} target="_blank" rel="noopener noreferrer" className={clsx(base, 'transition hover:brightness-110')}>
+      {inner}
+    </a>
+  ) : (
+    <span className={clsx(base, 'cursor-default opacity-60')} aria-disabled>
+      {inner}
+    </span>
   )
 }
 

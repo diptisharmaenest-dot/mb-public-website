@@ -15,6 +15,8 @@
  * 5. If the live domain differs from the placeholder, regenerate the QR image
  *    (src/assets/images/app-qr.svg) for `${domain}${APP_LANDING_PATH}`.
  */
+import type { StaticImageData } from 'next/image'
+
 type AppDownloadConfig = {
   playStoreUrl: string
   appStoreUrl: string
@@ -32,6 +34,22 @@ export const APP_DOWNLOAD: AppDownloadConfig = {
   iosAppId: '',
   /** Custom URL scheme without '://', e.g. 'motherbhojan'. */
   appScheme: '',
+}
+
+/**
+ * Kitchen-owner app — shown on the /join thank-you message.
+ * While `qr` is null the page shows a blurred sample QR marked "Coming soon".
+ * Go live: put the app's QR image in src/assets/images/ (e.g. kitchen-app-qr.svg),
+ * import it here and set `qr`, then fill in the store links.
+ */
+export const KITCHEN_APP: {
+  qr: StaticImageData | null
+  playStoreUrl: string
+  appStoreUrl: string
+} = {
+  qr: null,
+  playStoreUrl: '',
+  appStoreUrl: '',
 }
 
 /** Page the QR code points to; it forwards each phone to its store. */
