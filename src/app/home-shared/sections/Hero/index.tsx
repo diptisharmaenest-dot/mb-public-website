@@ -30,10 +30,25 @@ const PROOF = [
  * under a dark overlay so the white text stays readable. The poster is the video's
  * first frame: it shows while loading, and stays still for reduced-motion visitors.
  */
+/** 1 = normal speed. 0.75 plays the hero video a quarter slower. */
+const HERO_VIDEO_SPEED = 0.75
+
 function HeroVideo() {
   const ref = useRef<HTMLVideoElement>(null)
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) ref.current?.pause()
+    const video = ref.current
+    if (!video) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.pause()
+      return
+    }
+    // Slower, calmer playback. Re-applied on play: some browsers reset the rate on loop/reload.
+    const slow = () => {
+      video.playbackRate = HERO_VIDEO_SPEED
+    }
+    slow()
+    video.addEventListener('play', slow)
+    return () => video.removeEventListener('play', slow)
   }, [])
   return (
     <>
@@ -50,7 +65,7 @@ function HeroVideo() {
       >
         <source src="/videos/hero-food.mp4" type="video/mp4" />
       </video>
-      <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/50 to-black/70" aria-hidden />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-black/50" aria-hidden />
     </>
   )
 }
@@ -97,7 +112,7 @@ const Hero = () => {
 
         <motion.p
           {...rise(2)}
-          className="mt-6 max-w-[580px] text-[16px] leading-[1.5] text-white/85 sm:text-[18px]"
+          className="mt-6 max-w-[580px] text-[16px] leading-[1.5] text-white/90 [text-shadow:0_1px_12px_rgba(0,0,0,0.55)] sm:text-[18px]"
         >
           Every meal comes from a named home chef whose kitchen our team has visited and checked. Cooked
           fresh to order, delivered warm in biodegradable packaging.
@@ -124,7 +139,7 @@ const Hero = () => {
             </OpenKitchenButton>
           </div>
 
-          <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[14px] font-medium text-white/85">
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[14px] font-medium text-white/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.6)]">
             {PROOF.map(({ icon: Icon, label }) => (
               <li key={label} className="inline-flex items-center gap-1.5">
                 <Icon className="h-4 w-4 text-yellow" aria-hidden />
