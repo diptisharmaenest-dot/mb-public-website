@@ -2,7 +2,6 @@ import { createPageMetadata, ROUTES, SITE_NAME } from '@/shared/seo'
 import {
   Hero,
   HowItWorks,
-  DaughtersPromise,
   WeHandleEverythingElse,
   BuildsTrustAndIndependence,
   BiodegradablePackaging,
@@ -35,7 +34,6 @@ export default function HomePage() {
       {/* Sample kitchen: shows home chefs what their own store looks like. */}
       <LiveYourNameOnTheDoor design="classic" />
       <BiodegradablePackaging />
-      <DaughtersPromise />
       <WeHandleEverythingElse />
       <BuildsTrustAndIndependence />
     </>
